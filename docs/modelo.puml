@@ -8,6 +8,7 @@ hide empty members
 ' ==========================================
 ' PAQUETE: MODELO
 ' ==========================================
+
 package "cr.ac.ulatina.coopetica.modelo" {
 
     class Sucursal {
@@ -38,6 +39,7 @@ package "cr.ac.ulatina.coopetica.modelo" {
         + getPrestamos(): ArrayList<Prestamo>
         + agregarAporte(aporte: Aporte): void
         + agregarCuenta(cuenta: Cuenta): void
+        + agregarPrestamo(prestamo: Prestamo): void
         + tienePrestamoActivo(): boolean
         + equals(obj: Object): boolean
         + toString(): String
@@ -85,10 +87,12 @@ package "cr.ac.ulatina.coopetica.modelo" {
         - monto: double
         - fecha: LocalDate
         - tipo: TipoAporte
-        + Aporte(numero: String, monto: double, tipo: TipoAporte)
+        - asociado: Asociado
+        + Aporte(numero: String, monto: double, tipo: TipoAporte, asociado: Asociado)
         + getMonto(): double
         + getFecha(): LocalDate
         + getTipo(): TipoAporte
+        + getAsociado(): Asociado
         + toString(): String
     }
 
@@ -101,16 +105,19 @@ package "cr.ac.ulatina.coopetica.modelo" {
         - numeroPrestamo: String
         - monto: double
         - plazoMeses: int
-        - tasaInteres: double
         - fechaSolicitud: LocalDate
         - estado: EstadoPrestamo
+        - asociado: Asociado
         - cuotas: ArrayList<Cuota>
-        + Prestamo(numeroPrestamo: String, monto: double, plazoMeses: int)
+        + Prestamo(numeroPrestamo: String, monto: double, plazoMeses: int, asociado: Asociado)
+        + getNumeroPrestamo(): String
         + getMonto(): double
         + getPlazoMeses(): int
+        + getFechaSolicitud(): LocalDate
         + getCuotas(): ArrayList<Cuota>
+        + getAsociado(): Asociado
         + getEstado(): EstadoPrestamo
-        + generarCuotas(): void
+        + generarCuotas(montoTotal: double): void
         + cancelar(): void
         + toString(): String
     }
@@ -120,11 +127,15 @@ package "cr.ac.ulatina.coopetica.modelo" {
         - monto: double
         - fechaVencimiento: LocalDate
         - pagada: boolean
+        - anulada: boolean
         + Cuota(numeroCuota: int, monto: double, fechaVencimiento: LocalDate)
         + getNumeroCuota(): int
         + getMonto(): double
+        + getFechaVencimiento(): LocalDate
         + isPagada(): boolean
+        + isAnulada(): boolean
         + marcarPagada(): void
+        + anular(): void
         + toString(): String
     }
 
@@ -138,6 +149,7 @@ package "cr.ac.ulatina.coopetica.modelo" {
 ' ==========================================
 ' PAQUETE: ESTRATEGIA
 ' ==========================================
+
 package "cr.ac.ulatina.coopetica.estrategia" {
 
     interface EstrategiaInteres {
@@ -160,6 +172,7 @@ package "cr.ac.ulatina.coopetica.estrategia" {
 ' ==========================================
 ' PAQUETE: SERVICIOS
 ' ==========================================
+
 package "cr.ac.ulatina.coopetica.servicio" {
 
     class ServicioSucursal {
@@ -203,26 +216,32 @@ package "cr.ac.ulatina.coopetica.servicio" {
 ' ==========================================
 ' PAQUETE: PERSISTENCIA
 ' ==========================================
+
 package "cr.ac.ulatina.coopetica.persistencia" {
 
     class GestorPersistencia <<Singleton>> {
-        - instancia: GestorPersistencia
+        - instancia: GestorPersistencia {static}
         - GestorPersistencia()
-        + getInstancia(): GestorPersistencia
+        + getInstancia(): GestorPersistencia {static}
+        + guardarSucursales(sucursales: ArrayList<Sucursal>): void
+        + cargarSucursales(): ArrayList<Sucursal>
         + guardarAsociados(asociados: ArrayList<Asociado>): void
         + cargarAsociados(): ArrayList<Asociado>
         + guardarCuentas(cuentas: ArrayList<Cuenta>): void
         + cargarCuentas(): ArrayList<Cuenta>
-        + guardarPrestamos(prestamos: ArrayList<Prestamo>): void
-        + cargarPrestamos(): ArrayList<Prestamo>
         + guardarAportes(aportes: ArrayList<Aporte>): void
         + cargarAportes(): ArrayList<Aporte>
+        + guardarPrestamos(prestamos: ArrayList<Prestamo>): void
+        + cargarPrestamos(): ArrayList<Prestamo>
+        + guardarCuotas(cuotas: ArrayList<Cuota>): void
+        + cargarCuotas(): ArrayList<Cuota>
     }
 }
 
 ' ==========================================
 ' PAQUETE: REPORTES
 ' ==========================================
+
 package "cr.ac.ulatina.coopetica.reportes" {
 
     class GeneradorReportes {
@@ -235,6 +254,7 @@ package "cr.ac.ulatina.coopetica.reportes" {
 ' ==========================================
 ' PAQUETE: VISTA
 ' ==========================================
+
 package "cr.ac.ulatina.coopetica.vista" {
 
     class VentanaPrincipal <<JFrame>> {
@@ -282,24 +302,27 @@ OperacionFinanciera <|.. CuentaCorriente
 ' Asociación: cada asociado pertenece a una sucursal
 Sucursal "1" -- "0..*" Asociado : pertenece a
 
-' Agregación: un asociado tiene varias cuentas
+' Agregación: un asociado puede tener varias cuentas
 Asociado "1" o-- "0..*" Cuenta : posee
 
 ' Asociación: un asociado registra aportes
 Asociado "1" -- "0..*" Aporte : registra
 
-' Asociación: un asociado puede solicitar préstamos
+' Asociación: un asociado puede tener préstamos históricos
 Asociado "1" -- "0..*" Prestamo : solicita
 
 ' Composición: las cuotas pertenecen a un préstamo
-Prestamo "1" -- "1.." Cuota : contiene
+Prestamo "1" *-- "1..*" Cuota : contiene
 
-' Dependencia: el servicio utiliza la estrategia de interés
-ServicioPrestamo ..> EstrategiaInteres : utiliza
+' ==========================================
+' RELACIONES DE ESTRATEGIA
+' ==========================================
 
-' Implementación de Strategy
 EstrategiaInteres <|.. InteresSimple
 EstrategiaInteres <|.. InteresPreferencial
+
+' Dependencia: el servicio utiliza una estrategia de interés
+ServicioPrestamo ..> EstrategiaInteres : utiliza
 
 ' ==========================================
 ' RELACIONES DE SERVICIOS
@@ -321,11 +344,11 @@ ServicioCuota ..> Prestamo
 ' RELACIONES DE PERSISTENCIA Y REPORTES
 ' ==========================================
 
-GestorPersistencia ..> Asociado
 GestorPersistencia ..> Sucursal
+GestorPersistencia ..> Asociado
 GestorPersistencia ..> Cuenta
-GestorPersistencia ..> Prestamo
 GestorPersistencia ..> Aporte
+GestorPersistencia ..> Prestamo
 GestorPersistencia ..> Cuota
 
 GeneradorReportes ..> Asociado
@@ -347,23 +370,5 @@ VentanaCuentas ..> ServicioCuenta
 VentanaPrestamos ..> ServicioPrestamo
 VentanaAportes ..> ServicioAporte
 VentanaReportes ..> GeneradorReportes
-
-note right of Asociado
-  Reglas de negocio:
-  - Cédula única e inmutable.
-  - Número de asociado inmutable.
-  - Pertenece a una sola sucursal.
-  - Máximo un préstamo activo.
-end note
-
-note right of Prestamo
-  Las cuotas pertenecen al préstamo.
-  Al cancelar el préstamo, sus cuotas dejan de estar vigentes.
-end note
-
-note bottom of Cuenta
-  No se permiten depósitos ni retiros con montos iguales o menores a cero.
-  El saldo no puede ser negativo,salvo el límite permitido de cuenta corriente.
-end note
 
 @enduml
