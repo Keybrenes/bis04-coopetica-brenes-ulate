@@ -1,0 +1,374 @@
+@startuml
+title Sistema de Gestión de CoopeTica R.L. - Diagrama de Clases
+
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+
+' ==========================================
+' PAQUETE: MODELO
+' ==========================================
+
+package "cr.ac.ulatina.coopetica.modelo" {
+
+    class Sucursal {
+        - codigo: String
+        - nombre: String
+        + Sucursal(codigo: String, nombre: String)
+        + getCodigo(): String
+        + getNombre(): String
+        + setNombre(nombre: String): void
+        + toString(): String
+    }
+
+    class Asociado {
+        - cedula: String
+        - nombre: String
+        - numeroAsociado: String
+        - sucursal: Sucursal
+        - aportes: ArrayList<Aporte>
+        - cuentas: ArrayList<Cuenta>
+        - prestamos: ArrayList<Prestamo>
+        + Asociado(cedula: String, nombre: String, numeroAsociado: String, sucursal: Sucursal)
+        + getCedula(): String
+        + getNombre(): String
+        + getNumeroAsociado(): String
+        + getSucursal(): Sucursal
+        + getAportes(): ArrayList<Aporte>
+        + getCuentas(): ArrayList<Cuenta>
+        + getPrestamos(): ArrayList<Prestamo>
+        + agregarAporte(aporte: Aporte): void
+        + agregarCuenta(cuenta: Cuenta): void
+        + agregarPrestamo(prestamo: Prestamo): void
+        + tienePrestamoActivo(): boolean
+        + equals(obj: Object): boolean
+        + toString(): String
+    }
+
+    interface OperacionFinanciera {
+        + depositar(monto: double): void
+        + retirar(monto: double): void
+        + consultarSaldo(): double
+    }
+
+    abstract class Cuenta {
+        - numeroCuenta: String
+        - saldo: double
+        - fechaApertura: LocalDate
+        - activa: boolean
+        - titular: Asociado
+        + Cuenta(numeroCuenta: String, titular: Asociado)
+        + getNumeroCuenta(): String
+        + getSaldo(): double
+        + getTitular(): Asociado
+        + isActiva(): boolean
+        + depositar(monto: double): void
+        + retirar(monto: double): void
+        + consultarSaldo(): double
+        + toString(): String
+    }
+
+    class CuentaAhorro {
+        - tasaInteres: double
+        + CuentaAhorro(numeroCuenta: String, titular: Asociado, tasaInteres: double)
+        + calcularInteres(): double
+        + toString(): String
+    }
+
+    class CuentaCorriente {
+        - limiteSobregiro: double
+        + CuentaCorriente(numeroCuenta: String, titular: Asociado, limiteSobregiro: double)
+        + retirar(monto: double): void
+        + toString(): String
+    }
+
+    class Aporte {
+        - numero: String
+        - monto: double
+        - fecha: LocalDate
+        - tipo: TipoAporte
+        - asociado: Asociado
+        + Aporte(numero: String, monto: double, tipo: TipoAporte, asociado: Asociado)
+        + getMonto(): double
+        + getFecha(): LocalDate
+        + getTipo(): TipoAporte
+        + getAsociado(): Asociado
+        + toString(): String
+    }
+
+    enum TipoAporte {
+        DEPOSITO
+        RETIRO
+    }
+
+    class Prestamo {
+        - numeroPrestamo: String
+        - monto: double
+        - plazoMeses: int
+        - fechaSolicitud: LocalDate
+        - estado: EstadoPrestamo
+        - asociado: Asociado
+        - cuotas: ArrayList<Cuota>
+        + Prestamo(numeroPrestamo: String, monto: double, plazoMeses: int, asociado: Asociado)
+        + getNumeroPrestamo(): String
+        + getMonto(): double
+        + getPlazoMeses(): int
+        + getFechaSolicitud(): LocalDate
+        + getCuotas(): ArrayList<Cuota>
+        + getAsociado(): Asociado
+        + getEstado(): EstadoPrestamo
+        + generarCuotas(montoTotal: double): void
+        + cancelar(): void
+        + toString(): String
+    }
+
+    class Cuota {
+        - numeroCuota: int
+        - monto: double
+        - fechaVencimiento: LocalDate
+        - pagada: boolean
+        - anulada: boolean
+        + Cuota(numeroCuota: int, monto: double, fechaVencimiento: LocalDate)
+        + getNumeroCuota(): int
+        + getMonto(): double
+        + getFechaVencimiento(): LocalDate
+        + isPagada(): boolean
+        + isAnulada(): boolean
+        + marcarPagada(): void
+        + anular(): void
+        + toString(): String
+    }
+
+    enum EstadoPrestamo {
+        ACTIVO
+        CANCELADO
+        FINALIZADO
+    }
+}
+
+' ==========================================
+' PAQUETE: ESTRATEGIA
+' ==========================================
+
+package "cr.ac.ulatina.coopetica.estrategia" {
+
+    interface EstrategiaInteres {
+        + calcularInteres(monto: double, plazoMeses: int): double
+    }
+
+    class InteresSimple {
+        - tasa: double
+        + InteresSimple(tasa: double)
+        + calcularInteres(monto: double, plazoMeses: int): double
+    }
+
+    class InteresPreferencial {
+        - tasa: double
+        + InteresPreferencial(tasa: double)
+        + calcularInteres(monto: double, plazoMeses: int): double
+    }
+}
+
+' ==========================================
+' PAQUETE: SERVICIOS
+' ==========================================
+
+package "cr.ac.ulatina.coopetica.servicio" {
+
+    class ServicioSucursal {
+        + registrarSucursal(sucursal: Sucursal): void
+        + listarSucursales(): ArrayList<Sucursal>
+    }
+
+    class ServicioAsociado {
+        + registrarAsociado(asociado: Asociado): void
+        + buscarPorCedula(cedula: String): Asociado
+        + listarAsociados(): ArrayList<Asociado>
+    }
+
+    class ServicioCuenta {
+        + abrirCuentaAhorro(asociado: Asociado): CuentaAhorro
+        + abrirCuentaCorriente(asociado: Asociado): CuentaCorriente
+        + realizarDeposito(cuenta: Cuenta, monto: double): void
+        + realizarRetiro(cuenta: Cuenta, monto: double): void
+    }
+
+    class ServicioAporte {
+        + registrarDeposito(asociado: Asociado, monto: double): Aporte
+        + registrarRetiro(asociado: Asociado, monto: double): Aporte
+        + consultarSaldoAportes(asociado: Asociado): double
+    }
+
+    class ServicioPrestamo {
+        - estrategiaInteres: EstrategiaInteres
+        + setEstrategia(estrategia: EstrategiaInteres): void
+        + solicitarPrestamo(asociado: Asociado, monto: double, plazo: int): Prestamo
+        + generarCuotas(prestamo: Prestamo): void
+        + cancelarPrestamo(prestamo: Prestamo): void
+    }
+
+    class ServicioCuota {
+        + listarCuotas(prestamo: Prestamo): ArrayList<Cuota>
+        + marcarCuotaPagada(cuota: Cuota): void
+    }
+}
+
+' ==========================================
+' PAQUETE: PERSISTENCIA
+' ==========================================
+
+package "cr.ac.ulatina.coopetica.persistencia" {
+
+    class GestorPersistencia <<Singleton>> {
+        - instancia: GestorPersistencia {static}
+        - GestorPersistencia()
+        + getInstancia(): GestorPersistencia {static}
+        + guardarSucursales(sucursales: ArrayList<Sucursal>): void
+        + cargarSucursales(): ArrayList<Sucursal>
+        + guardarAsociados(asociados: ArrayList<Asociado>): void
+        + cargarAsociados(): ArrayList<Asociado>
+        + guardarCuentas(cuentas: ArrayList<Cuenta>): void
+        + cargarCuentas(): ArrayList<Cuenta>
+        + guardarAportes(aportes: ArrayList<Aporte>): void
+        + cargarAportes(): ArrayList<Aporte>
+        + guardarPrestamos(prestamos: ArrayList<Prestamo>): void
+        + cargarPrestamos(): ArrayList<Prestamo>
+        + guardarCuotas(cuotas: ArrayList<Cuota>): void
+        + cargarCuotas(): ArrayList<Cuota>
+    }
+}
+
+' ==========================================
+' PAQUETE: REPORTES
+' ==========================================
+
+package "cr.ac.ulatina.coopetica.reportes" {
+
+    class GeneradorReportes {
+        + generarReporteAsociadosPorSucursal(): void
+        + generarReportePrestamosActivos(): void
+        + guardarReporte(ruta: String): void
+    }
+}
+
+' ==========================================
+' PAQUETE: VISTA
+' ==========================================
+
+package "cr.ac.ulatina.coopetica.vista" {
+
+    class VentanaPrincipal <<JFrame>> {
+        + VentanaPrincipal()
+        + mostrarVentana(): void
+    }
+
+    class VentanaAsociados <<JFrame>> {
+        + registrarAsociado(): void
+        + consultarAsociado(): void
+    }
+
+    class VentanaCuentas <<JFrame>> {
+        + abrirCuenta(): void
+        + realizarOperacion(): void
+    }
+
+    class VentanaPrestamos <<JFrame>> {
+        + solicitarPrestamo(): void
+        + consultarPrestamos(): void
+    }
+
+    class VentanaAportes <<JFrame>> {
+        + registrarMovimiento(): void
+    }
+
+    class VentanaReportes <<JFrame>> {
+        + generarReporte(): void
+        + seleccionarUbicacionArchivo(): void
+    }
+}
+
+' ==========================================
+' RELACIONES DEL MODELO
+' ==========================================
+
+' Generalización: herencia de cuentas
+Cuenta <|-- CuentaAhorro
+Cuenta <|-- CuentaCorriente
+
+' Implementación de interfaz
+OperacionFinanciera <|.. CuentaAhorro
+OperacionFinanciera <|.. CuentaCorriente
+
+' Asociación: cada asociado pertenece a una sucursal
+Sucursal "1" -- "0..*" Asociado : pertenece a
+
+' Agregación: un asociado puede tener varias cuentas
+Asociado "1" o-- "0..*" Cuenta : posee
+
+' Asociación: un asociado registra aportes
+Asociado "1" -- "0..*" Aporte : registra
+
+' Asociación: un asociado puede tener préstamos históricos
+Asociado "1" -- "0..*" Prestamo : solicita
+
+' Composición: las cuotas pertenecen a un préstamo
+Prestamo "1" *-- "1..*" Cuota : contiene
+
+' ==========================================
+' RELACIONES DE ESTRATEGIA
+' ==========================================
+
+EstrategiaInteres <|.. InteresSimple
+EstrategiaInteres <|.. InteresPreferencial
+
+' Dependencia: el servicio utiliza una estrategia de interés
+ServicioPrestamo ..> EstrategiaInteres : utiliza
+
+' ==========================================
+' RELACIONES DE SERVICIOS
+' ==========================================
+
+ServicioSucursal ..> Sucursal
+ServicioAsociado ..> Asociado
+ServicioAsociado ..> Sucursal
+ServicioCuenta ..> Cuenta
+ServicioCuenta ..> Asociado
+ServicioAporte ..> Aporte
+ServicioAporte ..> Asociado
+ServicioPrestamo ..> Prestamo
+ServicioPrestamo ..> Asociado
+ServicioCuota ..> Cuota
+ServicioCuota ..> Prestamo
+
+' ==========================================
+' RELACIONES DE PERSISTENCIA Y REPORTES
+' ==========================================
+
+GestorPersistencia ..> Sucursal
+GestorPersistencia ..> Asociado
+GestorPersistencia ..> Cuenta
+GestorPersistencia ..> Aporte
+GestorPersistencia ..> Prestamo
+GestorPersistencia ..> Cuota
+
+GeneradorReportes ..> Asociado
+GeneradorReportes ..> Sucursal
+GeneradorReportes ..> Prestamo
+
+' ==========================================
+' RELACIONES DE VENTANAS
+' ==========================================
+
+VentanaPrincipal --> VentanaAsociados
+VentanaPrincipal --> VentanaCuentas
+VentanaPrincipal --> VentanaPrestamos
+VentanaPrincipal --> VentanaAportes
+VentanaPrincipal --> VentanaReportes
+
+VentanaAsociados ..> ServicioAsociado
+VentanaCuentas ..> ServicioCuenta
+VentanaPrestamos ..> ServicioPrestamo
+VentanaAportes ..> ServicioAporte
+VentanaReportes ..> GeneradorReportes
+
+@enduml
