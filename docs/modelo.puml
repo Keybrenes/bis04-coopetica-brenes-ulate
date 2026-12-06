@@ -216,7 +216,9 @@ package "cr.ac.ulatina.coopetica.servicio" {
 
     class ServicioCuota {
         + listarCuotas(prestamo: Prestamo): ArrayList<Cuota>
+        + listarCuotasPendientes(prestamo: Prestamo): ArrayList<Cuota>
         + marcarCuotaPagada(cuota: Cuota): void
+        + pagarCuota(prestamo: Prestamo, numeroCuota: int): void
     }
 }
 
