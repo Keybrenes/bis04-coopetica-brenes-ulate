@@ -201,11 +201,17 @@ package "cr.ac.ulatina.coopetica.servicio" {
     }
 
     class ServicioPrestamo {
+        - prestamos: ArrayList<Prestamo>
         - estrategiaInteres: EstrategiaInteres
         + setEstrategia(estrategia: EstrategiaInteres): void
+        + getEstrategia(): EstrategiaInteres
         + solicitarPrestamo(asociado: Asociado, monto: double, plazo: int): Prestamo
         + generarCuotas(prestamo: Prestamo): void
         + cancelarPrestamo(prestamo: Prestamo): void
+        + buscarPrestamoActivo(asociado: Asociado): Prestamo
+        + buscarPorNumero(numeroPrestamo: String): Prestamo
+        + listarPrestamosDeAsociado(asociado: Asociado): ArrayList<Prestamo>
+        + listarPrestamos(): ArrayList<Prestamo>
     }
 
     class ServicioCuota {
