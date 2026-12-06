@@ -119,6 +119,7 @@ package "cr.ac.ulatina.coopetica.modelo" {
         + getEstado(): EstadoPrestamo
         + generarCuotas(montoTotal: double): void
         + cancelar(): void
+        + verificarFinalizacion(): void
         + toString(): String
     }
 
