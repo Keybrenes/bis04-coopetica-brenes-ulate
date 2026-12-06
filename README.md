@@ -6,8 +6,8 @@ BIS04 - Programación II
 ## Integrantes 
 Keilly Valeria Brenes Sáenz 
 Carnet: 
-Eduardo Ulate Cerdas
-Carnet:
+Eduard Ulate Cerdas
+Carnet: 20170110268
 
 ## Descripción
 Proyecto de Programación II BIS04, Sistema de gestión de asociados, aportes, cuentas y préstamos para CoopeTica R.L desarrollado en Java.
