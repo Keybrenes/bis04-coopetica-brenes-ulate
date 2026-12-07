@@ -178,6 +178,27 @@ public class ServicioPrestamo {
         return new ArrayList<>(prestamos);
     }
 
+    /**
+     * Reemplaza los préstamos del servicio por los cargados desde un archivo y
+     * recupera el consecutivo para que los préstamos nuevos no repitan números.
+     * Después de cargar, la regla del préstamo único sigue aplicando a los
+     * activos.
+     *
+     * @param prestamosCargados préstamos ya restaurados, con sus cuotas
+     * @throws IllegalArgumentException si la lista es nula
+     */
+    public void cargarPrestamos(List<Prestamo> prestamosCargados) {
+        if (prestamosCargados == null) {
+            throw new IllegalArgumentException("La lista de préstamos no puede ser nula.");
+        }
+        prestamos.clear();
+        prestamos.addAll(prestamosCargados);
+        contador = 0;
+        for (Prestamo prestamo : prestamos) {
+            contador = Math.max(contador, Numeracion.extraerNumero(prestamo.getNumeroPrestamo()));
+        }
+    }
+
     private boolean tieneAlgunPrestamoActivo(Asociado asociado) {
         return buscarPrestamoActivo(asociado) != null;
     }
