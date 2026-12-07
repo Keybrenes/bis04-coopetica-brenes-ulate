@@ -6,7 +6,6 @@ package cr.ac.ulatina.coopetica.modelo;
 
 import java.time.LocalDate;
 
-
 /**
  *
  * @author Eduard Ulate Movimiento de aportes de un asociado: un depósito o un
@@ -31,6 +30,21 @@ public class Aporte {
      * @throws IllegalArgumentException si algún dato es inválido
      */
     public Aporte(String numero, double monto, TipoAporte tipo, Asociado asociado) {
+        this(numero, monto, tipo, asociado, LocalDate.now());
+    }
+
+    /**
+     * Restaura un movimiento que ya existía, por ejemplo al cargarlo desde un
+     * archivo.
+     *
+     * @param numero identificador único del movimiento
+     * @param monto monto del movimiento, mayor que cero
+     * @param tipo depósito o retiro
+     * @param asociado asociado que realizó el movimiento
+     * @param fecha fecha en que se registró
+     * @throws IllegalArgumentException si algún dato es inválido
+     */
+    public Aporte(String numero, double monto, TipoAporte tipo, Asociado asociado, LocalDate fecha) {
         if (numero == null || numero.trim().isEmpty()) {
             throw new IllegalArgumentException("El número de aporte es obligatorio.");
         }
@@ -43,9 +57,12 @@ public class Aporte {
         if (asociado == null) {
             throw new IllegalArgumentException("El aporte debe pertenecer a un asociado.");
         }
+        if (fecha == null) {
+            throw new IllegalArgumentException("La fecha del aporte es obligatoria.");
+        }
         this.numero = numero.trim();
         this.monto = monto;
-        this.fecha = LocalDate.now();
+        this.fecha = fecha;
         this.tipo = tipo;
         this.asociado = asociado;
     }
