@@ -222,4 +222,58 @@ public class GestorPersistencia {
         return new IOException("Registro " + (indice + 1) + " inválido en " + archivo
                 + ": " + causa.getMessage(), causa);
     }
+
+    /**
+     * Guarda los aportes, uno por línea. Formato:
+     * numero;cedulaAsociado;tipo;monto;fecha
+     *
+     * @param aportes aportes a guardar
+     * @throws IOException si no se puede escribir el archivo
+     * @throws IllegalArgumentException si la lista es nula
+     */
+    public void guardarAportes(List<Aporte> aportes) throws IOException {
+        if (aportes == null) {
+            throw new IllegalArgumentException("La lista de aportes no puede ser nula.");
+        }
+        List<String> lineas = new ArrayList<>();
+        for (Aporte aporte : aportes) {
+            lineas.add(String.join(SEPARADOR, aporte.getNumero(),
+                    aporte.getAsociado().getCedula(), aporte.getTipo().name(),
+                    String.valueOf(aporte.getMonto()), aporte.getFecha().toString()));
+        }
+        escribir(ARCHIVO_APORTES, lineas);
+    }
+
+    /**
+     * Carga los aportes guardados, enlazando cada uno con su asociado por la
+     * cédula.
+     *
+     * @param asociados asociados ya cargados, para enlazar los movimientos
+     * @return lista de aportes; vacía si el archivo no existe
+     * @throws IOException si el archivo no se puede leer o tiene datos
+     * inválidos
+     */
+    public ArrayList<Aporte> cargarAportes(List<Asociado> asociados) throws IOException {
+        if (asociados == null) {
+            throw new IllegalArgumentException("La lista de asociados no puede ser nula.");
+        }
+        ArrayList<Aporte> aportes = new ArrayList<>();
+        List<String[]> registros = leer(ARCHIVO_APORTES, 5);
+        for (int i = 0; i < registros.size(); i++) {
+            String[] r = registros.get(i);
+            try {
+                Asociado asociado = buscarAsociado(asociados, r[1]);
+                TipoAporte tipo = TipoAporte.valueOf(r[2]);
+                double monto = Double.parseDouble(r[3]);
+                LocalDate fecha = LocalDate.parse(r[4]);
+                aportes.add(new Aporte(r[0], monto, tipo, asociado, fecha));
+            } catch (RuntimeException e) {
+                throw registroInvalido(ARCHIVO_APORTES, i, e);
+            }
+        }
+        return aportes;
+    }
+
+    
+    
 }
