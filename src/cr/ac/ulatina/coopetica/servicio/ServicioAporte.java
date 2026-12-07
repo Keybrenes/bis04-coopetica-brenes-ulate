@@ -109,6 +109,25 @@ public class ServicioAporte {
         return new ArrayList<>(aportes);
     }
 
+    /**
+     * Reemplaza los aportes del servicio por los cargados desde un archivo y
+     * recupera el consecutivo para que los aportes nuevos no repitan números.
+     *
+     * @param aportesCargados aportes ya restaurados
+     * @throws IllegalArgumentException si la lista es nula
+     */
+    public void cargarAportes(List<Aporte> aportesCargados) {
+        if (aportesCargados == null) {
+            throw new IllegalArgumentException("La lista de aportes no puede ser nula.");
+        }
+        aportes.clear();
+        aportes.addAll(aportesCargados);
+        contador = 0;
+        for (Aporte aporte : aportes) {
+            contador = Math.max(contador, Numeracion.extraerNumero(aporte.getNumero()));
+        }
+    }
+
     private String siguienteNumero() {
         return String.format("APO-%04d", contador + 1);
     }
