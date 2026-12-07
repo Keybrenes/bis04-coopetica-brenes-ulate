@@ -28,6 +28,22 @@ public class Cuota {
      * @throws IllegalArgumentException si algún dato es inválido
      */
     public Cuota(int numeroCuota, double monto, LocalDate fechaVencimiento) {
+        this(numeroCuota, monto, fechaVencimiento, false, false);
+    }
+
+    /**
+     * Restaura una cuota que ya existía, por ejemplo al cargarla desde un
+     * archivo.
+     *
+     * @param numeroCuota número de la cuota dentro del préstamo, desde 1
+     * @param monto monto de la cuota, mayor que cero
+     * @param fechaVencimiento fecha límite de pago
+     * @param pagada si la cuota ya estaba pagada
+     * @param anulada si la cuota ya estaba anulada
+     * @throws IllegalArgumentException si algún dato es inválido
+     */
+    public Cuota(int numeroCuota, double monto, LocalDate fechaVencimiento,
+            boolean pagada, boolean anulada) {
         if (numeroCuota < 1) {
             throw new IllegalArgumentException("El número de cuota debe ser 1 o mayor.");
         }
@@ -40,8 +56,8 @@ public class Cuota {
         this.numeroCuota = numeroCuota;
         this.monto = monto;
         this.fechaVencimiento = fechaVencimiento;
-        this.pagada = false;
-        this.anulada = false;
+        this.pagada = pagada;
+        this.anulada = anulada;
     }
 
     /**
