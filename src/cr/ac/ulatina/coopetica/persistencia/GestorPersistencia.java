@@ -274,6 +274,81 @@ public class GestorPersistencia {
         return aportes;
     }
 
+    /**
+     * Guarda los préstamos y, en un segundo archivo, todas sus cuotas.
+     * Formato de prestamos.txt: numeroPrestamo;cedulaAsociado;monto;plazoMeses;fechaSolicitud;estado
+     * Formato de cuotas.txt: numeroPrestamo;numeroCuota;monto;fechaVencimiento;pagada;anulada
+     *
+     * @param prestamos préstamos a guardar, con sus cuotas
+     * @throws IOException si no se puede escribir alguno de los archivos
+     * @throws IllegalArgumentException si la lista es nula
+     */
+    public void guardarPrestamos(List<Prestamo> prestamos) throws IOException {
+        if (prestamos == null) {
+            throw new IllegalArgumentException("La lista de préstamos no puede ser nula.");
+        }
+        List<String> lineasPrestamos = new ArrayList<>();
+        List<String> lineasCuotas = new ArrayList<>();
+        for (Prestamo prestamo : prestamos) {
+            lineasPrestamos.add(String.join(SEPARADOR, prestamo.getNumeroPrestamo(),
+                    prestamo.getAsociado().getCedula(), String.valueOf(prestamo.getMonto()),
+                    String.valueOf(prestamo.getPlazoMeses()),
+                    prestamo.getFechaSolicitud().toString(), prestamo.getEstado().name()));
+            for (Cuota cuota : prestamo.getCuotas()) {
+                lineasCuotas.add(String.join(SEPARADOR, prestamo.getNumeroPrestamo(),
+                        String.valueOf(cuota.getNumeroCuota()), String.valueOf(cuota.getMonto()),
+                        cuota.getFechaVencimiento().toString(), String.valueOf(cuota.isPagada()),
+                        String.valueOf(cuota.isAnulada())));
+            }
+        }
+        escribir(ARCHIVO_PRESTAMOS, lineasPrestamos);
+        escribir(ARCHIVO_CUOTAS, lineasCuotas);
+    }
+
+    /**
+     * Carga los préstamos guardados con sus cuotas, enlazando cada préstamo con su
+     * asociado por la cédula.
+     *
+     * @param asociados asociados ya cargados, para enlazar los préstamos
+     * @return lista de préstamos con sus cuotas; vacía si el archivo no existe
+     * @throws IOException si los archivos no se pueden leer, tienen datos inválidos o
+     *                     hay cuotas de un préstamo que no existe
+     */
+    public ArrayList<Prestamo> cargarPrestamos(List<Asociado> asociados) throws IOException {
+        if (asociados == null) {
+            throw new IllegalArgumentException("La lista de asociados no puede ser nula.");
+        }
+        ArrayList<Prestamo> prestamos = new ArrayList<>();
+        List<String[]> registros = leer(ARCHIVO_PRESTAMOS, 6);
+        List<String[]> registrosCuotas = leer(ARCHIVO_CUOTAS, 6);
+        int cuotasAsignadas = 0;
+        for (int i = 0; i < registros.size(); i++) {
+            String[] r = registros.get(i);
+            try {
+                Asociado asociado = buscarAsociado(asociados, r[1]);
+                double monto = Double.parseDouble(r[2]);
+                int plazo = Integer.parseInt(r[3]);
+                LocalDate fecha = LocalDate.parse(r[4]);
+                EstadoPrestamo estado = EstadoPrestamo.valueOf(r[5]);
+                ArrayList<Cuota> cuotas = new ArrayList<>();
+                for (String[] c : registrosCuotas) {
+                    if (c[0].equals(r[0])) {
+                        cuotas.add(new Cuota(Integer.parseInt(c[1]), Double.parseDouble(c[2]),
+                                LocalDate.parse(c[3]), parsearBooleano(c[4]), parsearBooleano(c[5])));
+                        cuotasAsignadas++;
+                    }
+                }
+                prestamos.add(new Prestamo(r[0], monto, plazo, asociado, fecha, estado, cuotas));
+            } catch (RuntimeException e) {
+                throw registroInvalido(ARCHIVO_PRESTAMOS, i, e);
+            }
+        }
+        if (cuotasAsignadas != registrosCuotas.size()) {
+            throw new IOException(ARCHIVO_CUOTAS + " tiene cuotas de préstamos que no existen.");
+        }
+        return prestamos;
+    }
+
     
     
 }
