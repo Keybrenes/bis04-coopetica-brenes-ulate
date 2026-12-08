@@ -76,12 +76,13 @@ public class ServicioPrestamo {
         if (asociado == null) {
             throw new IllegalArgumentException("El asociado no puede ser nulo.");
         }
-        if (tieneAlgunPrestamoActivo(asociado)) {
+        if (asociado.tienePrestamoActivo()) {
             throw new IllegalStateException("El asociado ya tiene un préstamo activo.");
         }
         Prestamo prestamo = new Prestamo(String.format("PRE-%04d", contador + 1), monto, plazo, asociado);
         generarCuotas(prestamo);
         prestamos.add(prestamo);
+        asociado.agregarPrestamo(prestamo);
         contador++;
         return prestamo;
     }
@@ -193,13 +194,13 @@ public class ServicioPrestamo {
         }
         prestamos.clear();
         prestamos.addAll(prestamosCargados);
+        for (Prestamo prestamo : prestamosCargados) {
+            prestamo.getAsociado().agregarPrestamo(prestamo);
+        }
         contador = 0;
         for (Prestamo prestamo : prestamos) {
             contador = Math.max(contador, Numeracion.extraerNumero(prestamo.getNumeroPrestamo()));
         }
     }
 
-    private boolean tieneAlgunPrestamoActivo(Asociado asociado) {
-        return buscarPrestamoActivo(asociado) != null;
-    }
 }
