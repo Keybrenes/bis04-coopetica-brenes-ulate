@@ -51,6 +51,7 @@ public class ServicioCuenta {
         validarAsociado(asociado);
         CuentaAhorro cuenta = new CuentaAhorro(generarNumero(), asociado, TASA_AHORRO_DEFECTO);
         cuentas.add(cuenta);
+        asociado.agregarCuenta(cuenta);
         return cuenta;
     }
 
@@ -65,6 +66,7 @@ public class ServicioCuenta {
         validarAsociado(asociado);
         CuentaCorriente cuenta = new CuentaCorriente(generarNumero(), asociado, LIMITE_SOBREGIRO_DEFECTO);
         cuentas.add(cuenta);
+        asociado.agregarCuenta(cuenta);
         return cuenta;
     }
 
@@ -148,6 +150,9 @@ public class ServicioCuenta {
         }
         cuentas.clear();
         cuentas.addAll(cuentasCargadas);
+        for (Cuenta cuenta : cuentasCargadas) {
+            cuenta.getTitular().agregarCuenta(cuenta);
+        }
         contador = 0;
         for (Cuenta cuenta : cuentas) {
             contador = Math.max(contador, Numeracion.extraerNumero(cuenta.getNumeroCuenta()));
