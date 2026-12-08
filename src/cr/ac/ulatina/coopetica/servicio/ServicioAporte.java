@@ -122,6 +122,9 @@ public class ServicioAporte {
         }
         aportes.clear();
         aportes.addAll(aportesCargados);
+        for (Aporte aporte : aportesCargados) {
+            aporte.getAsociado().agregarAporte(aporte);
+        }
         contador = 0;
         for (Aporte aporte : aportes) {
             contador = Math.max(contador, Numeracion.extraerNumero(aporte.getNumero()));
@@ -134,6 +137,7 @@ public class ServicioAporte {
 
     private void guardar(Aporte aporte) {
         aportes.add(aporte);
+        aporte.getAsociado().agregarAporte(aporte);
         contador++;
     }
 
