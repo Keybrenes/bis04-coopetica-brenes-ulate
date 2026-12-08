@@ -145,19 +145,29 @@ public class ServicioCuenta {
      * @throws IllegalArgumentException si la lista es nula
      */
     public void cargarCuentas(List<Cuenta> cuentasCargadas) {
-        if (cuentasCargadas == null) {
-            throw new IllegalArgumentException("La lista de cuentas no puede ser nula.");
-        }
-        cuentas.clear();
-        cuentas.addAll(cuentasCargadas);
-        for (Cuenta cuenta : cuentasCargadas) {
-            cuenta.getTitular().agregarCuenta(cuenta);
-        }
-        contador = 0;
-        for (Cuenta cuenta : cuentas) {
-            contador = Math.max(contador, Numeracion.extraerNumero(cuenta.getNumeroCuenta()));
-        }
+    if (cuentasCargadas == null) {
+        throw new IllegalArgumentException(
+                "La lista de cuentas no puede ser nula.");
     }
+
+    cuentas.clear();
+    contador = 0;
+
+    for (Cuenta cuenta : cuentasCargadas) {
+        if (cuenta == null) {
+            throw new IllegalArgumentException(
+                    "La lista contiene una cuenta nula.");
+        }
+
+        cuentas.add(cuenta);
+        cuenta.getTitular().agregarCuenta(cuenta);
+
+        contador = Math.max(
+                contador,
+                Numeracion.extraerNumero(cuenta.getNumeroCuenta())
+        );
+    }
+}
 
     private String generarNumero() {
         contador++;

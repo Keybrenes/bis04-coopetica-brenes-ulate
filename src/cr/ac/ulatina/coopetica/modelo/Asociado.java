@@ -12,12 +12,11 @@ import java.util.Objects;
  * Representa a una persona asociada a CoopeTica R.L.
  *
  * Cada asociado pertenece a una única sucursal y puede tener
- * diferentes movimientos de aportes, cuentas y préstamos.
- *
- * @author
+ * aportes, cuentas y préstamos asociados.
  */
 public class Asociado {
 
+    // Atributos de la clase
     private final String numeroAsociado;
     private final String cedula;
     private String nombre;
@@ -26,20 +25,13 @@ public class Asociado {
     private String correo;
     private Sucursal sucursal;
 
+    // Registros relacionados con el asociado
     private final List<Aporte> aportes;
     private final List<Cuenta> cuentas;
     private final List<Prestamo> prestamos;
 
     /**
-     * Crea un asociado.
-     *
-     * @param numeroAsociado número identificador del asociado
-     * @param cedula cédula del asociado
-     * @param nombre nombre del asociado
-     * @param apellidos apellidos del asociado
-     * @param telefono teléfono del asociado
-     * @param correo correo electrónico del asociado
-     * @param sucursal sucursal a la que pertenece
+     * Constructor de la clase Asociado.
      */
     public Asociado(String numeroAsociado, String cedula,
             String nombre, String apellidos, String telefono,
@@ -95,28 +87,16 @@ public class Asociado {
         return nombre;
     }
 
-    public String getApellidos() {
-        return apellidos;
-    }
-
-    public String getTelefono() {
-        return telefono;
-    }
-
-    public String getCorreo() {
-        return correo;
-    }
-
-    public Sucursal getSucursal() {
-        return sucursal;
-    }
-
     public void setNombre(String nombre) {
         if (nombre == null || nombre.trim().isEmpty()) {
             throw new IllegalArgumentException(
                     "El nombre es obligatorio.");
         }
         this.nombre = nombre.trim();
+    }
+
+    public String getApellidos() {
+        return apellidos;
     }
 
     public void setApellidos(String apellidos) {
@@ -127,110 +107,80 @@ public class Asociado {
         this.apellidos = apellidos.trim();
     }
 
+    public String getTelefono() {
+        return telefono;
+    }
+
     public void setTelefono(String telefono) {
         this.telefono = telefono;
+    }
+
+    public String getCorreo() {
+        return correo;
     }
 
     public void setCorreo(String correo) {
         this.correo = correo;
     }
 
+    public Sucursal getSucursal() {
+        return sucursal;
+    }
+
     public void setSucursal(Sucursal sucursal) {
         if (sucursal == null) {
             throw new IllegalArgumentException(
-                    "La sucursal no puede ser nula.");
+                    "La sucursal es obligatoria.");
         }
         this.sucursal = sucursal;
     }
 
-    /**
-     * Agrega un aporte al asociado.
-     *
-     * @param aporte movimiento de aporte
-     */
+    // Gestión de aportes
+
     public void agregarAporte(Aporte aporte) {
-        if (aporte == null) {
+        if (aporte == null || !this.equals(aporte.getAsociado())) {
             throw new IllegalArgumentException(
-                    "El aporte no puede ser nulo.");
+                    "El aporte debe pertenecer a este asociado.");
         }
-
-        if (!aporte.getAsociado().equals(this)) {
-            throw new IllegalArgumentException(
-                    "El aporte pertenece a otro asociado.");
-        }
-
         aportes.add(aporte);
     }
 
-    /**
-     * Obtiene los aportes del asociado.
-     *
-     * @return lista de aportes
-     */
     public List<Aporte> getAportes() {
         return new ArrayList<>(aportes);
     }
 
-    /**
-     * Agrega una cuenta al asociado.
-     *
-     * @param cuenta cuenta del asociado
-     */
+    // Gestión de cuentas
+
     public void agregarCuenta(Cuenta cuenta) {
-        if (cuenta == null) {
+        if (cuenta == null || !this.equals(cuenta.getTitular())) {
             throw new IllegalArgumentException(
-                    "La cuenta no puede ser nula.");
+                    "La cuenta debe pertenecer a este asociado.");
         }
-
-        if (!cuenta.getTitular().equals(this)) {
-            throw new IllegalArgumentException(
-                    "La cuenta pertenece a otro asociado.");
-        }
-
         cuentas.add(cuenta);
     }
 
-    /**
-     * Obtiene las cuentas del asociado.
-     *
-     * @return lista de cuentas
-     */
     public List<Cuenta> getCuentas() {
         return new ArrayList<>(cuentas);
     }
 
-    /**
-     * Agrega un préstamo al asociado.
-     *
-     * @param prestamo préstamo del asociado
-     */
+    // Gestión de préstamos
+
     public void agregarPrestamo(Prestamo prestamo) {
-        if (prestamo == null) {
+        if (prestamo == null || !this.equals(prestamo.getAsociado())) {
             throw new IllegalArgumentException(
-                    "El préstamo no puede ser nulo.");
+                    "El préstamo debe pertenecer a este asociado.");
         }
-
-        if (!prestamo.getAsociado().equals(this)) {
-            throw new IllegalArgumentException(
-                    "El préstamo pertenece a otro asociado.");
-        }
-
         prestamos.add(prestamo);
     }
 
-    /**
-     * Obtiene los préstamos del asociado.
-     *
-     * @return copia de la lista de préstamos
-     */
     public List<Prestamo> getPrestamos() {
         return new ArrayList<>(prestamos);
     }
 
     /**
-     * Comprueba si el asociado tiene un préstamo activo.
+     * Indica si el asociado tiene al menos un préstamo activo.
      *
-     * @return true si tiene al menos un préstamo activo
+     * @return true si tiene un préstamo activo
      */
     public boolean tienePrestamoActivo() {
         for (Prestamo prestamo : prestamos) {
@@ -241,19 +191,13 @@ public class Asociado {
         return false;
     }
 
-    /**
-     * Compara asociados utilizando su cédula.
-     *
-     * @param objeto objeto a comparar
-     * @return true si tienen la misma cédula
-     */
     @Override
     public boolean equals(Object objeto) {
         if (this == objeto) {
             return true;
         }
 
-        if (objeto == null || getClass() != objeto.getClass()) {
+        if (!(objeto instanceof Asociado)) {
             return false;
         }
 
@@ -261,31 +205,21 @@ public class Asociado {
         return cedula.equals(otro.cedula);
     }
 
-    /**
-     * Genera el código hash del asociado.
-     *
-     * @return código hash basado en la cédula
-     */
     @Override
     public int hashCode() {
         return Objects.hash(cedula);
     }
 
-    /**
-     * Devuelve la información del asociado.
-     *
-     * @return descripción del asociado
-     */
     @Override
     public String toString() {
-        return "Asociado{"
-                + "numeroAsociado='" + numeroAsociado + '\''
-                + ", cedula='" + cedula + '\''
-                + ", nombre='" + nombre + '\''
-                + ", apellidos='" + apellidos + '\''
-                + ", telefono='" + telefono + '\''
-                + ", correo='" + correo + '\''
-                + ", sucursal=" + sucursal.getNombre()
-                + '}';
+        return "Asociado{" +
+                "numeroAsociado='" + numeroAsociado + '\'' +
+                ", cedula='" + cedula + '\'' +
+                ", nombre='" + nombre + '\'' +
+                ", apellidos='" + apellidos + '\'' +
+                ", telefono='" + telefono + '\'' +
+                ", correo='" + correo + '\'' +
+                ", sucursal=" + sucursal.getNombre() +
+                '}';
     }
 }

@@ -117,19 +117,29 @@ public class ServicioAporte {
      * @throws IllegalArgumentException si la lista es nula
      */
     public void cargarAportes(List<Aporte> aportesCargados) {
-        if (aportesCargados == null) {
-            throw new IllegalArgumentException("La lista de aportes no puede ser nula.");
-        }
-        aportes.clear();
-        aportes.addAll(aportesCargados);
-        for (Aporte aporte : aportesCargados) {
-            aporte.getAsociado().agregarAporte(aporte);
-        }
-        contador = 0;
-        for (Aporte aporte : aportes) {
-            contador = Math.max(contador, Numeracion.extraerNumero(aporte.getNumero()));
-        }
+    if (aportesCargados == null) {
+        throw new IllegalArgumentException(
+                "La lista de aportes no puede ser nula.");
     }
+
+    aportes.clear();
+    contador = 0;
+
+    for (Aporte aporte : aportesCargados) {
+        if (aporte == null) {
+            throw new IllegalArgumentException(
+                    "La lista contiene un aporte nulo.");
+        }
+
+        aportes.add(aporte);
+        aporte.getAsociado().agregarAporte(aporte);
+
+        contador = Math.max(
+                contador,
+                Numeracion.extraerNumero(aporte.getNumero())
+        );
+    }
+}
 
     private String siguienteNumero() {
         return String.format("APO-%04d", contador + 1);

@@ -13,6 +13,7 @@ import cr.ac.ulatina.coopetica.modelo.Cuota;
 import cr.ac.ulatina.coopetica.modelo.EstadoPrestamo;
 import cr.ac.ulatina.coopetica.modelo.Prestamo;
 import cr.ac.ulatina.coopetica.modelo.TipoAporte;
+import cr.ac.ulatina.coopetica.modelo.Sucursal;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -42,6 +43,8 @@ public class GestorPersistencia {
     private static final String ARCHIVO_APORTES = "aportes.txt";
     private static final String ARCHIVO_PRESTAMOS = "prestamos.txt";
     private static final String ARCHIVO_CUOTAS = "cuotas.txt";
+    private static final String ARCHIVO_SUCURSALES = "sucursales.txt";
+    private static final String ARCHIVO_ASOCIADOS = "asociados.txt";
 
     private static GestorPersistencia instancia;
 
@@ -61,6 +64,139 @@ public class GestorPersistencia {
             instancia = new GestorPersistencia();
         }
         return instancia;
+    }
+    
+    /**
+    * Guarda las sucursales en un archivo de texto.
+    * Formato: codigo;nombre
+    *
+     * @param sucursales lista de sucursales
+     * @throws IOException si ocurre un error al escribir
+     */
+    public void guardarSucursales(List<Sucursal> sucursales) throws IOException {
+    if (sucursales == null) {
+        throw new IllegalArgumentException("La lista de sucursales no puede ser nula.");
+    }
+
+    List<String> lineas = new ArrayList<>();
+
+    for (Sucursal sucursal : sucursales) {
+        lineas.add(String.join(SEPARADOR,
+                sucursal.getCodigo(),
+                sucursal.getNombre()));
+    }
+
+    escribir(ARCHIVO_SUCURSALES, lineas);
+}
+
+    /**
+    * Carga las sucursales almacenadas.
+    *
+    * @return lista de sucursales
+     * @throws IOException si ocurre un error al leer
+     */
+    public ArrayList<Sucursal> cargarSucursales() throws IOException {
+        ArrayList<Sucursal> sucursales = new ArrayList<>();
+
+        List<String[]> registros = leer(ARCHIVO_SUCURSALES, 2);
+
+        for (int i = 0; i < registros.size(); i++) {
+            String[] r = registros.get(i);
+
+            try {
+               sucursales.add(new Sucursal(r[0], r[1]));
+            } catch (RuntimeException e) {
+                throw registroInvalido(ARCHIVO_SUCURSALES, i, e);
+            }
+        }
+
+        return sucursales;
+    }
+    
+    /**
+    * Guarda los asociados en un archivo de texto.
+    * Formato: numeroAsociado;cedula;nombre;apellidos;telefono;correo;codigoSucursal
+    *
+    * @param asociados lista de asociados
+     * @throws IOException si ocurre un error al escribir
+     */
+    public void guardarAsociados(List<Asociado> asociados) throws IOException {
+        if (asociados == null) {
+            throw new IllegalArgumentException("La lista de asociados no puede ser nula.");
+        }
+
+        List<String> lineas = new ArrayList<>();
+
+        for (Asociado asociado : asociados) {
+            lineas.add(String.join(SEPARADOR,
+                    asociado.getNumeroAsociado(),
+                    asociado.getCedula(),
+                    asociado.getNombre(),
+                    asociado.getApellidos(),
+                    asociado.getTelefono() == null ? "" : asociado.getTelefono(),
+                    asociado.getCorreo() == null ? "" : asociado.getCorreo(),
+                    asociado.getSucursal().getCodigo()));
+        }
+
+        escribir(ARCHIVO_ASOCIADOS, lineas);
+    }
+
+    /**
+    * Carga los asociados y los relaciona con sus sucursales.
+    *
+    * @param sucursales sucursales previamente cargadas
+    * @return lista de asociados
+    * @throws IOException si ocurre un error al leer
+    */
+    public ArrayList<Asociado> cargarAsociados(List<Sucursal> sucursales) throws IOException {
+        if (sucursales == null) {
+            throw new IllegalArgumentException("La lista de sucursales no puede ser nula.");
+        }
+
+        ArrayList<Asociado> asociados = new ArrayList<>();
+
+        List<String[]> registros = leer(ARCHIVO_ASOCIADOS, 7);
+
+        for (int i = 0; i < registros.size(); i++) {
+            String[] r = registros.get(i);
+
+            try {
+                Sucursal sucursal = buscarSucursal(sucursales, r[6]);
+
+                asociados.add(new Asociado(
+                        r[0],
+                        r[1],
+                        r[2],
+                        r[3],
+                        r[4],
+                        r[5],
+                        sucursal
+                ));
+
+            } catch (RuntimeException e) {
+                throw registroInvalido(ARCHIVO_ASOCIADOS, i, e);
+            }
+        }
+
+        return asociados;
+    }
+
+    /**
+    * Busca una sucursal por su código.
+    *
+    * @param sucursales lista de sucursales
+    * @param codigo código que se desea buscar
+    * @return sucursal encontrada
+    */
+    private Sucursal buscarSucursal(List<Sucursal> sucursales, String codigo) {
+        for (Sucursal sucursal : sucursales) {
+            if (sucursal.getCodigo().equals(codigo)) {
+                return sucursal;
+            }
+        }
+
+        throw new IllegalArgumentException(
+                "No existe una sucursal con el código " + codigo + ".");
     }
 
     /**
@@ -349,6 +485,4 @@ public class GestorPersistencia {
         return prestamos;
     }
 
-    
-    
 }
