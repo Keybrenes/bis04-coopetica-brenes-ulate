@@ -4,24 +4,46 @@
  */
 package cr.ac.ulatina.coopetica.modelo;
 
+import java.time.LocalDate;
+
 /**
  *
- * @author Eduard Ulate
- * Cuenta de ahorro que genera interes sobre su saldo.
+ * @author Eduard Ulate Cuenta de ahorro que genera interes sobre su saldo.
  */
 public class CuentaAhorro extends Cuenta implements OperacionFinanciera {
 
     private final double tasaInteres;
 
     /**
-     * Crea una cuenta de ahorro.
+     * Crea una cuenta de ahorro nueva.
      *
      * @param numeroCuenta número único de la cuenta
      * @param titular asociado dueño de la cuenta
-     * @param tasaInteres tasa de interés anual como decimal (0.03 es 3 %), no negativa
+     * @param tasaInteres tasa de interés anual como decimal (0.03 es 3 %), no
+     * negativa
      */
     public CuentaAhorro(String numeroCuenta, Asociado titular, double tasaInteres) {
-        super(numeroCuenta, titular);
+        this(numeroCuenta, titular, 0, LocalDate.now(), true, tasaInteres);
+    }
+
+    /**
+     * Restaura una cuenta de ahorro que ya existía, por ejemplo desde un
+     * archivo.
+     *
+     * @param numeroCuenta número único de la cuenta
+     * @param titular asociado dueño de la cuenta
+     * @param saldo saldo guardado, no negativo
+     * @param fechaApertura fecha en que se abrió la cuenta
+     * @param activa si la cuenta estaba activa
+     * @param tasaInteres tasa de interés anual como decimal, no negativa
+     * @throws IllegalArgumentException si algún dato es inválido
+     */
+    public CuentaAhorro(String numeroCuenta, Asociado titular, double saldo,
+            LocalDate fechaApertura, boolean activa, double tasaInteres) {
+        super(numeroCuenta, titular, saldo, fechaApertura, activa);
+        if (saldo < 0) {
+            throw new IllegalArgumentException("Una cuenta de ahorro no puede tener saldo negativo.");
+        }
         if (Double.isNaN(tasaInteres) || tasaInteres < 0) {
             throw new IllegalArgumentException("La tasa de interés no puede ser negativa.");
         }
@@ -38,7 +60,7 @@ public class CuentaAhorro extends Cuenta implements OperacionFinanciera {
     }
 
     /**
-     * Calcula el interes de un mes sobre el saldo actual.
+     * Calcula el interés de un mes sobre el saldo actual.
      *
      * @return interés mensual
      */

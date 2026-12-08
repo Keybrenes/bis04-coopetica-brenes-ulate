@@ -32,6 +32,26 @@ public class Prestamo {
      * @throws IllegalArgumentException si algún dato es inválido
      */
     public Prestamo(String numeroPrestamo, double monto, int plazoMeses, Asociado asociado) {
+        this(numeroPrestamo, monto, plazoMeses, asociado, LocalDate.now(),
+                EstadoPrestamo.ACTIVO, new ArrayList<>());
+    }
+
+    /**
+     * Restaura un préstamo que ya existía, por ejemplo al cargarlo desde un
+     * archivo. Las cuotas recibidas se copian a la lista propia del préstamo.
+     *
+     * @param numeroPrestamo identificador único del préstamo
+     * @param monto monto solicitado, mayor que cero
+     * @param plazoMeses cantidad de meses, 1 o más
+     * @param asociado asociado dueño del préstamo
+     * @param fechaSolicitud fecha en que se solicitó
+     * @param estado estado guardado del préstamo
+     * @param cuotas cuotas guardadas; deben ser ninguna o exactamente una por
+     * mes del plazo
+     * @throws IllegalArgumentException si algún dato es inválido
+     */
+    public Prestamo(String numeroPrestamo, double monto, int plazoMeses, Asociado asociado,
+            LocalDate fechaSolicitud, EstadoPrestamo estado, ArrayList<Cuota> cuotas) {
         if (numeroPrestamo == null || numeroPrestamo.trim().isEmpty()) {
             throw new IllegalArgumentException("El número de préstamo es obligatorio.");
         }
@@ -44,13 +64,25 @@ public class Prestamo {
         if (asociado == null) {
             throw new IllegalArgumentException("El préstamo debe pertenecer a un asociado.");
         }
+        if (fechaSolicitud == null) {
+            throw new IllegalArgumentException("La fecha de solicitud es obligatoria.");
+        }
+        if (estado == null) {
+            throw new IllegalArgumentException("El estado del préstamo es obligatorio.");
+        }
+        if (cuotas == null) {
+            throw new IllegalArgumentException("La lista de cuotas es obligatoria.");
+        }
+        if (!cuotas.isEmpty() && cuotas.size() != plazoMeses) {
+            throw new IllegalArgumentException("El préstamo debe tener una cuota por cada mes del plazo.");
+        }
         this.numeroPrestamo = numeroPrestamo.trim();
         this.monto = monto;
         this.plazoMeses = plazoMeses;
-        this.fechaSolicitud = LocalDate.now();
+        this.fechaSolicitud = fechaSolicitud;
         this.asociado = asociado;
-        this.cuotas = new ArrayList<>();
-        this.estado = EstadoPrestamo.ACTIVO;
+        this.estado = estado;
+        this.cuotas = new ArrayList<>(cuotas);
     }
 
     /**
