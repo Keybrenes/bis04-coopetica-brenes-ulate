@@ -171,4 +171,27 @@ public class ServicioAsociados {
     public int siguienteConsecutivo() {
         return contador + 1;
     }
+    
+    /**
+     * Carga los asociados recuperados desde el archivo de persistencia.
+     * Recupera también el contador para evitar repetir números.
+     *
+     * @param asociadosCargados lista de asociados recuperados
+     * @throws IllegalArgumentException si la lista es nula o contiene
+     * asociados inválidos o duplicados
+     */
+    public void cargarAsociados(List<Asociado> asociadosCargados) {
+
+        if (asociadosCargados == null) {
+            throw new IllegalArgumentException(
+                    "La lista de asociados no puede ser nula.");
+        }
+
+        asociados.clear();
+        contador = 0;
+
+        for (Asociado asociado : asociadosCargados) {
+            registrarAsociado(asociado);
+        }
+    }
 }
