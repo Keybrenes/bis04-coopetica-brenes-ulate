@@ -119,6 +119,7 @@ package "cr.ac.ulatina.coopetica.modelo" {
         + getEstado(): EstadoPrestamo
         + generarCuotas(montoTotal: double): void
         + cancelar(): void
+        + verificarFinalizacion(): void
         + toString(): String
     }
 
@@ -200,16 +201,24 @@ package "cr.ac.ulatina.coopetica.servicio" {
     }
 
     class ServicioPrestamo {
+        - prestamos: ArrayList<Prestamo>
         - estrategiaInteres: EstrategiaInteres
         + setEstrategia(estrategia: EstrategiaInteres): void
+        + getEstrategia(): EstrategiaInteres
         + solicitarPrestamo(asociado: Asociado, monto: double, plazo: int): Prestamo
         + generarCuotas(prestamo: Prestamo): void
         + cancelarPrestamo(prestamo: Prestamo): void
+        + buscarPrestamoActivo(asociado: Asociado): Prestamo
+        + buscarPorNumero(numeroPrestamo: String): Prestamo
+        + listarPrestamosDeAsociado(asociado: Asociado): ArrayList<Prestamo>
+        + listarPrestamos(): ArrayList<Prestamo>
     }
 
     class ServicioCuota {
         + listarCuotas(prestamo: Prestamo): ArrayList<Cuota>
+        + listarCuotasPendientes(prestamo: Prestamo): ArrayList<Cuota>
         + marcarCuotaPagada(cuota: Cuota): void
+        + pagarCuota(prestamo: Prestamo, numeroCuota: int): void
     }
 }
 
@@ -221,20 +230,21 @@ package "cr.ac.ulatina.coopetica.persistencia" {
 
     class GestorPersistencia <<Singleton>> {
         - instancia: GestorPersistencia {static}
+        - carpetaDatos: String
         - GestorPersistencia()
         + getInstancia(): GestorPersistencia {static}
+        + getCarpetaDatos(): String
+        + setCarpetaDatos(carpeta: String): void
         + guardarSucursales(sucursales: ArrayList<Sucursal>): void
         + cargarSucursales(): ArrayList<Sucursal>
         + guardarAsociados(asociados: ArrayList<Asociado>): void
         + cargarAsociados(): ArrayList<Asociado>
-        + guardarCuentas(cuentas: ArrayList<Cuenta>): void
-        + cargarCuentas(): ArrayList<Cuenta>
-        + guardarAportes(aportes: ArrayList<Aporte>): void
-        + cargarAportes(): ArrayList<Aporte>
-        + guardarPrestamos(prestamos: ArrayList<Prestamo>): void
-        + cargarPrestamos(): ArrayList<Prestamo>
-        + guardarCuotas(cuotas: ArrayList<Cuota>): void
-        + cargarCuotas(): ArrayList<Cuota>
+        + guardarCuentas(cuentas: List<Cuenta>): void
+        + cargarCuentas(asociados: List<Asociado>): ArrayList<Cuenta>
+        + guardarAportes(aportes: List<Aporte>): void
+        + cargarAportes(asociados: List<Asociado>): ArrayList<Aporte>
+        + guardarPrestamos(prestamos: List<Prestamo>): void
+        + cargarPrestamos(asociados: List<Asociado>): ArrayList<Prestamo>
     }
 }
 
