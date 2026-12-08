@@ -10,6 +10,11 @@ import cr.ac.ulatina.coopetica.servicio.ServicioCuenta;
 import cr.ac.ulatina.coopetica.servicio.ServicioPrestamo;
 import cr.ac.ulatina.coopetica.servicio.ServicioCuota;
 import cr.ac.ulatina.coopetica.servicio.ServicioSucursales;
+import cr.ac.ulatina.coopetica.persistencia.GestorPersistencia;
+import java.io.IOException;
+import javax.swing.JOptionPane;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 /**
  *
  * @author keybr
@@ -22,6 +27,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private final ServicioPrestamo servicioPrestamo;
     private final ServicioCuota servicioCuota;
     private final ServicioSucursales servicioSucursales;
+    private final GestorPersistencia gestorPersistencia;
+    private boolean inicializacionExitosa;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
 
@@ -37,7 +44,21 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         servicioPrestamo = new ServicioPrestamo();
         servicioCuota = new ServicioCuota();
         servicioSucursales = new ServicioSucursales();
-        
+
+        gestorPersistencia = GestorPersistencia.getInstancia();
+
+    // Cargar los datos guardados antes de abrir los módulos.
+        inicializacionExitosa = cargarDatos();
+
+    // Controlar el cierre para guardar los datos.
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                cerrarAplicacion();
+            }
+        });
 
         btnAportes.addActionListener(e -> abrirAportes());
         btnCuentas.addActionListener(e -> abrirCuentas());
@@ -166,7 +187,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new VentanaPrincipal().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> {VentanaPrincipal ventana = new VentanaPrincipal();
+
+        if (ventana.inicializacionExitosa) {
+            ventana.setVisible(true);
+        }
+        });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -231,5 +257,125 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         ventana.setLocationRelativeTo(this);
         ventana.setVisible(true);
+    }
+    
+    
+    private boolean cargarDatos() {
+        try {
+            // 1. Primero se cargan las sucursales.
+            servicioSucursales.cargarSucursales(
+                    gestorPersistencia.cargarSucursales()
+            );
+
+            // 2. Después se cargan los asociados y se relacionan
+            // con las sucursales correspondientes.
+            servicioAsociados.cargarAsociados(
+                    gestorPersistencia.cargarAsociados(
+                            servicioSucursales.listarSucursales()
+                    )
+            );
+
+            // 3. Se cargan las cuentas y se relacionan con sus asociados.
+            servicioCuenta.cargarCuentas(
+                    gestorPersistencia.cargarCuentas(
+                            servicioAsociados.listarAsociados()
+                    )
+            );
+
+            // 4. Se cargan los aportes y sus asociados.
+            servicioAporte.cargarAportes(
+                    gestorPersistencia.cargarAportes(
+                            servicioAsociados.listarAsociados()
+                    )
+            );
+
+            // 5. Se cargan los préstamos junto con sus cuotas.
+            servicioPrestamo.cargarPrestamos(
+                    gestorPersistencia.cargarPrestamos(
+                            servicioAsociados.listarAsociados()
+                    )
+            );
+
+            return true;
+
+        } catch (IOException | RuntimeException ex) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "No fue posible cargar los datos guardados.\n"
+                    + "El programa no continuará para evitar perder información.\n\n"
+                    + ex.getMessage(),
+                    "Error de persistencia",
+                    JOptionPane.ERROR_MESSAGE
+            );
+
+            return false;
+        }
+    }
+    
+    private void guardarDatos() throws IOException {
+
+        gestorPersistencia.guardarSucursales(
+                servicioSucursales.listarSucursales()
+        );
+
+        gestorPersistencia.guardarAsociados(
+                servicioAsociados.listarAsociados()
+        );
+
+        gestorPersistencia.guardarCuentas(
+                servicioCuenta.listarCuentas()
+        );
+
+        gestorPersistencia.guardarAportes(
+                servicioAporte.listarAportes()
+        );
+
+        // Los préstamos se guardan junto con sus cuotas.
+        gestorPersistencia.guardarPrestamos(
+                servicioPrestamo.listarPrestamos()
+        );
+    }
+    
+    private void cerrarAplicacion() {
+
+        int respuesta = JOptionPane.showConfirmDialog(
+                this,
+                "¿Deseas guardar los cambios y salir?",
+                "Cerrar Coopetica R.L.",
+                JOptionPane.YES_NO_CANCEL_OPTION,
+                JOptionPane.QUESTION_MESSAGE
+        );
+
+        if (respuesta == JOptionPane.CANCEL_OPTION
+                || respuesta == JOptionPane.CLOSED_OPTION) {
+            return;
+        }
+
+        if (respuesta == JOptionPane.YES_OPTION) {
+            try {
+                guardarDatos();
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Los datos se guardaron correctamente.",
+                        "Persistencia",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+
+            } catch (IOException ex) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "No fue posible guardar los datos.\n"
+                        + "El programa permanecerá abierto para evitar "
+                        + "perder los cambios.\n\n"
+                        + ex.getMessage(),
+                        "Error al guardar",
+                        JOptionPane.ERROR_MESSAGE
+                );
+                return;
+            }
+        }
+
+        dispose();
     }
 }
