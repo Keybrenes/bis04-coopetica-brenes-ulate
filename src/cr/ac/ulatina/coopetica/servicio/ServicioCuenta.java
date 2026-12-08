@@ -135,6 +135,25 @@ public class ServicioCuenta {
         return new ArrayList<>(cuentas);
     }
 
+    /**
+     * Reemplaza las cuentas del servicio por las cargadas desde un archivo y
+     * recupera el consecutivo para que las cuentas nuevas no repitan números.
+     *
+     * @param cuentasCargadas cuentas ya restauradas
+     * @throws IllegalArgumentException si la lista es nula
+     */
+    public void cargarCuentas(List<Cuenta> cuentasCargadas) {
+        if (cuentasCargadas == null) {
+            throw new IllegalArgumentException("La lista de cuentas no puede ser nula.");
+        }
+        cuentas.clear();
+        cuentas.addAll(cuentasCargadas);
+        contador = 0;
+        for (Cuenta cuenta : cuentas) {
+            contador = Math.max(contador, Numeracion.extraerNumero(cuenta.getNumeroCuenta()));
+        }
+    }
+
     private String generarNumero() {
         contador++;
         return String.format("CTA-%04d", contador);
