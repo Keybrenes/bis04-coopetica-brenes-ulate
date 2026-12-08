@@ -94,6 +94,9 @@ public class VentanaCuentas extends JFrame {
         btnRetirar = new JButton("Retirar");
         modeloTabla = new DefaultTableModel(
                 new String[]{"Número", "Tipo", "Saldo", "Condición"}, 0) {
+            /**
+             * Impide editar las celdas de la tabla.
+             */
             @Override
             public boolean isCellEditable(int fila, int columna) {
                 return false;
