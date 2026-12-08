@@ -22,26 +22,38 @@ package "cr.ac.ulatina.coopetica.modelo" {
     }
 
     class Asociado {
+        - numeroAsociado: String
         - cedula: String
         - nombre: String
-        - numeroAsociado: String
+        - apellidos: String
+        - telefono: String
+        - correo: String
         - sucursal: Sucursal
-        - aportes: ArrayList<Aporte>
-        - cuentas: ArrayList<Cuenta>
-        - prestamos: ArrayList<Prestamo>
-        + Asociado(cedula: String, nombre: String, numeroAsociado: String, sucursal: Sucursal)
+        - aportes: List<Aporte>
+        - cuentas: List<Cuenta>
+        - prestamos: List<Prestamo>
+        + Asociado(numeroAsociado: String, cedula: String, nombre: String, apellidos: String, telefono: String, correo: String, sucursal: Sucursal)
+        + getNumeroAsociado(): String
         + getCedula(): String
         + getNombre(): String
-        + getNumeroAsociado(): String
+        + getApellidos(): String
+        + getTelefono(): String
+        + getCorreo(): String
         + getSucursal(): Sucursal
-        + getAportes(): ArrayList<Aporte>
-        + getCuentas(): ArrayList<Cuenta>
-        + getPrestamos(): ArrayList<Prestamo>
+        + setNombre(nombre: String): void
+        + setApellidos(apellidos: String): void
+        + setTelefono(telefono: String): void
+        + setCorreo(correo: String): void
+        + setSucursal(sucursal: Sucursal): void
+        + getAportes(): List<Aporte>
+        + getCuentas(): List<Cuenta>
+        + getPrestamos(): List<Prestamo>
         + agregarAporte(aporte: Aporte): void
         + agregarCuenta(cuenta: Cuenta): void
         + agregarPrestamo(prestamo: Prestamo): void
         + tienePrestamoActivo(): boolean
-        + equals(obj: Object): boolean
+        + equals(objeto: Object): boolean
+        + hashCode(): int
         + toString(): String
     }
 
@@ -58,10 +70,14 @@ package "cr.ac.ulatina.coopetica.modelo" {
         - activa: boolean
         - titular: Asociado
         + Cuenta(numeroCuenta: String, titular: Asociado)
+        # Cuenta(numeroCuenta: String, titular: Asociado, saldo: double, fechaApertura: LocalDate, activa: boolean)
         + getNumeroCuenta(): String
         + getSaldo(): double
+        + getFechaApertura(): LocalDate
         + getTitular(): Asociado
         + isActiva(): boolean
+        # setSaldo(nuevoSaldo: double): void
+        # validarMonto(monto: double): void
         + depositar(monto: double): void
         + retirar(monto: double): void
         + consultarSaldo(): double
@@ -71,6 +87,8 @@ package "cr.ac.ulatina.coopetica.modelo" {
     class CuentaAhorro {
         - tasaInteres: double
         + CuentaAhorro(numeroCuenta: String, titular: Asociado, tasaInteres: double)
+        + CuentaAhorro(numeroCuenta: String, titular: Asociado, saldo: double, fechaApertura: LocalDate, activa: boolean, tasaInteres: double)
+        + getTasaInteres(): double
         + calcularInteres(): double
         + toString(): String
     }
@@ -78,6 +96,8 @@ package "cr.ac.ulatina.coopetica.modelo" {
     class CuentaCorriente {
         - limiteSobregiro: double
         + CuentaCorriente(numeroCuenta: String, titular: Asociado, limiteSobregiro: double)
+        + CuentaCorriente(numeroCuenta: String, titular: Asociado, saldo: double, fechaApertura: LocalDate, activa: boolean, limiteSobregiro: double)
+        + getLimiteSobregiro(): double
         + retirar(monto: double): void
         + toString(): String
     }
@@ -89,6 +109,8 @@ package "cr.ac.ulatina.coopetica.modelo" {
         - tipo: TipoAporte
         - asociado: Asociado
         + Aporte(numero: String, monto: double, tipo: TipoAporte, asociado: Asociado)
+        + Aporte(numero: String, monto: double, tipo: TipoAporte, asociado: Asociado, fecha: LocalDate)
+        + getNumero(): String
         + getMonto(): double
         + getFecha(): LocalDate
         + getTipo(): TipoAporte
@@ -110,6 +132,7 @@ package "cr.ac.ulatina.coopetica.modelo" {
         - asociado: Asociado
         - cuotas: ArrayList<Cuota>
         + Prestamo(numeroPrestamo: String, monto: double, plazoMeses: int, asociado: Asociado)
+        + Prestamo(numeroPrestamo: String, monto: double, plazoMeses: int, asociado: Asociado, fechaSolicitud: LocalDate, estado: EstadoPrestamo, cuotas: ArrayList<Cuota>)
         + getNumeroPrestamo(): String
         + getMonto(): double
         + getPlazoMeses(): int
@@ -130,6 +153,7 @@ package "cr.ac.ulatina.coopetica.modelo" {
         - pagada: boolean
         - anulada: boolean
         + Cuota(numeroCuota: int, monto: double, fechaVencimiento: LocalDate)
+        + Cuota(numeroCuota: int, monto: double, fechaVencimiento: LocalDate, pagada: boolean, anulada: boolean)
         + getNumeroCuota(): int
         + getMonto(): double
         + getFechaVencimiento(): LocalDate
@@ -181,27 +205,41 @@ package "cr.ac.ulatina.coopetica.servicio" {
         + listarSucursales(): ArrayList<Sucursal>
     }
 
-    class ServicioAsociado {
+    class ServicioAsociados {
+        - asociados: List<Asociado>
         + registrarAsociado(asociado: Asociado): void
         + buscarPorCedula(cedula: String): Asociado
-        + listarAsociados(): ArrayList<Asociado>
+        + listarAsociados(): List<Asociado>
+        + eliminarAsociado(cedula: String): boolean
+        + cantidadAsociados(): int
     }
 
     class ServicioCuenta {
+        - cuentas: List<Cuenta>
+        - contador: int
         + abrirCuentaAhorro(asociado: Asociado): CuentaAhorro
         + abrirCuentaCorriente(asociado: Asociado): CuentaCorriente
         + realizarDeposito(cuenta: Cuenta, monto: double): void
         + realizarRetiro(cuenta: Cuenta, monto: double): void
+        + buscarPorNumero(numeroCuenta: String): Cuenta
+        + listarCuentasDeAsociado(asociado: Asociado): List<Cuenta>
+        + listarCuentas(): List<Cuenta>
+        + cargarCuentas(cuentasCargadas: List<Cuenta>): void
     }
 
     class ServicioAporte {
+        - aportes: List<Aporte>
+        - contador: int
         + registrarDeposito(asociado: Asociado, monto: double): Aporte
         + registrarRetiro(asociado: Asociado, monto: double): Aporte
         + consultarSaldoAportes(asociado: Asociado): double
+        + listarAportesDeAsociado(asociado: Asociado): List<Aporte>
+        + listarAportes(): List<Aporte>
+        + cargarAportes(aportesCargados: List<Aporte>): void
     }
 
     class ServicioPrestamo {
-        - prestamos: ArrayList<Prestamo>
+        - prestamos: List<Prestamo>
         - estrategiaInteres: EstrategiaInteres
         + setEstrategia(estrategia: EstrategiaInteres): void
         + getEstrategia(): EstrategiaInteres
@@ -210,8 +248,13 @@ package "cr.ac.ulatina.coopetica.servicio" {
         + cancelarPrestamo(prestamo: Prestamo): void
         + buscarPrestamoActivo(asociado: Asociado): Prestamo
         + buscarPorNumero(numeroPrestamo: String): Prestamo
-        + listarPrestamosDeAsociado(asociado: Asociado): ArrayList<Prestamo>
-        + listarPrestamos(): ArrayList<Prestamo>
+        + listarPrestamosDeAsociado(asociado: Asociado): List<Prestamo>
+        + listarPrestamos(): List<Prestamo>
+        + cargarPrestamos(prestamosCargados: List<Prestamo>): void
+    }
+
+    class Numeracion <<paquete>> {
+        ~ extraerNumero(numero: String): int {static}
     }
 
     class ServicioCuota {
@@ -254,9 +297,13 @@ package "cr.ac.ulatina.coopetica.persistencia" {
 
 package "cr.ac.ulatina.coopetica.reportes" {
 
+    class ReportePrestamosActivos {
+        + generar(prestamos: List<Prestamo>): String
+        + guardar(contenido: String, ruta: String): void
+    }
+
     class GeneradorReportes {
         + generarReporteAsociadosPorSucursal(): void
-        + generarReportePrestamosActivos(): void
         + guardarReporte(ruta: String): void
     }
 }
@@ -278,17 +325,38 @@ package "cr.ac.ulatina.coopetica.vista" {
     }
 
     class VentanaCuentas <<JFrame>> {
-        + abrirCuenta(): void
-        + realizarOperacion(): void
+        - servicioCuenta: ServicioCuenta
+        - servicioAsociados: ServicioAsociados
+        + VentanaCuentas(servicioCuenta: ServicioCuenta, servicioAsociados: ServicioAsociados)
+        + actualizarAsociados(): void
+        - abrirCuenta(): void
+        - operar(esDeposito: boolean): void
+        - actualizarVista(): void
+        + main(args: String[]): void {static}
     }
 
     class VentanaPrestamos <<JFrame>> {
-        + solicitarPrestamo(): void
-        + consultarPrestamos(): void
+        - servicioPrestamo: ServicioPrestamo
+        - servicioCuota: ServicioCuota
+        - servicioAsociados: ServicioAsociados
+        + VentanaPrestamos(servicioPrestamo: ServicioPrestamo, servicioCuota: ServicioCuota, servicioAsociados: ServicioAsociados)
+        + actualizarAsociados(): void
+        - solicitarPrestamo(): void
+        - cancelarPrestamo(): void
+        - pagarCuota(): void
+        - actualizarPrestamos(numeroASeleccionar: String): void
+        - actualizarCuotas(): void
+        + main(args: String[]): void {static}
     }
 
     class VentanaAportes <<JFrame>> {
-        + registrarMovimiento(): void
+        - servicioAporte: ServicioAporte
+        - servicioAsociados: ServicioAsociados
+        + VentanaAportes(servicioAporte: ServicioAporte, servicioAsociados: ServicioAsociados)
+        + actualizarAsociados(): void
+        - registrar(esDeposito: boolean): void
+        - actualizarVista(): void
+        + main(args: String[]): void {static}
     }
 
     class VentanaReportes <<JFrame>> {
@@ -339,8 +407,7 @@ ServicioPrestamo ..> EstrategiaInteres : utiliza
 ' ==========================================
 
 ServicioSucursal ..> Sucursal
-ServicioAsociado ..> Asociado
-ServicioAsociado ..> Sucursal
+ServicioAsociados ..> Asociado
 ServicioCuenta ..> Cuenta
 ServicioCuenta ..> Asociado
 ServicioAporte ..> Aporte
@@ -349,6 +416,10 @@ ServicioPrestamo ..> Prestamo
 ServicioPrestamo ..> Asociado
 ServicioCuota ..> Cuota
 ServicioCuota ..> Prestamo
+ServicioCuenta ..> Numeracion
+ServicioAporte ..> Numeracion
+ServicioPrestamo ..> Numeracion
+ServicioPrestamo ..> Cuota
 
 ' ==========================================
 ' RELACIONES DE PERSISTENCIA Y REPORTES
@@ -363,7 +434,8 @@ GestorPersistencia ..> Cuota
 
 GeneradorReportes ..> Asociado
 GeneradorReportes ..> Sucursal
-GeneradorReportes ..> Prestamo
+
+ReportePrestamosActivos ..> Prestamo
 
 ' ==========================================
 ' RELACIONES DE VENTANAS
@@ -375,10 +447,15 @@ VentanaPrincipal --> VentanaPrestamos
 VentanaPrincipal --> VentanaAportes
 VentanaPrincipal --> VentanaReportes
 
-VentanaAsociados ..> ServicioAsociado
+VentanaAsociados ..> ServicioAsociados
 VentanaCuentas ..> ServicioCuenta
+VentanaCuentas ..> ServicioAsociados
 VentanaPrestamos ..> ServicioPrestamo
+VentanaPrestamos ..> ServicioCuota
+VentanaPrestamos ..> ServicioAsociados
 VentanaAportes ..> ServicioAporte
+VentanaAportes ..> ServicioAsociados
 VentanaReportes ..> GeneradorReportes
+VentanaReportes ..> ReportePrestamosActivos
 
 @enduml
