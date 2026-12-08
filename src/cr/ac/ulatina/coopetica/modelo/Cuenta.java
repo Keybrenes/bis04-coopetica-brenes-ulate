@@ -8,8 +8,8 @@ import java.time.LocalDate;
 
 /**
  *
- * @author Eduard Ulate
- * Cuenta de un asociado. Clase base abstracta de las cuentas de ahorro y corriente.
+ * @author Eduard Ulate Cuenta de un asociado. Clase base abstracta de las
+ * cuentas de ahorro y corriente.
  */
 public abstract class Cuenta {
 
@@ -20,23 +20,46 @@ public abstract class Cuenta {
     private boolean activa;
 
     /**
-     * Crea una cuenta nueva con saldo cero.
+     * Crea una cuenta nueva con saldo cero y la fecha de hoy.
      *
      * @param numeroCuenta número único de la cuenta
      * @param titular asociado dueño de la cuenta
      */
     public Cuenta(String numeroCuenta, Asociado titular) {
+        this(numeroCuenta, titular, 0, LocalDate.now(), true);
+    }
+
+    /**
+     * Restaura una cuenta que ya existía, por ejemplo al cargarla desde un
+     * archivo. El saldo puede ser negativo porque una cuenta corriente permite
+     * sobregiro.
+     *
+     * @param numeroCuenta número único de la cuenta
+     * @param titular asociado dueño de la cuenta
+     * @param saldo saldo guardado
+     * @param fechaApertura fecha en que se abrió la cuenta
+     * @param activa si la cuenta estaba activa
+     * @throws IllegalArgumentException si algún dato es inválido
+     */
+    protected Cuenta(String numeroCuenta, Asociado titular, double saldo,
+            LocalDate fechaApertura, boolean activa) {
         if (numeroCuenta == null || numeroCuenta.trim().isEmpty()) {
             throw new IllegalArgumentException("El número de cuenta es obligatorio.");
         }
         if (titular == null) {
             throw new IllegalArgumentException("La cuenta debe tener un titular.");
         }
+        if (Double.isNaN(saldo)) {
+            throw new IllegalArgumentException("El saldo no es válido.");
+        }
+        if (fechaApertura == null) {
+            throw new IllegalArgumentException("La fecha de apertura es obligatoria.");
+        }
         this.numeroCuenta = numeroCuenta.trim();
         this.titular = titular;
-        this.fechaApertura = LocalDate.now();
-        this.saldo = 0;
-        this.activa = true;
+        this.saldo = saldo;
+        this.fechaApertura = fechaApertura;
+        this.activa = activa;
     }
 
     /**

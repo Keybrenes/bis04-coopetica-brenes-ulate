@@ -230,20 +230,21 @@ package "cr.ac.ulatina.coopetica.persistencia" {
 
     class GestorPersistencia <<Singleton>> {
         - instancia: GestorPersistencia {static}
+        - carpetaDatos: String
         - GestorPersistencia()
         + getInstancia(): GestorPersistencia {static}
+        + getCarpetaDatos(): String
+        + setCarpetaDatos(carpeta: String): void
         + guardarSucursales(sucursales: ArrayList<Sucursal>): void
         + cargarSucursales(): ArrayList<Sucursal>
         + guardarAsociados(asociados: ArrayList<Asociado>): void
         + cargarAsociados(): ArrayList<Asociado>
-        + guardarCuentas(cuentas: ArrayList<Cuenta>): void
-        + cargarCuentas(): ArrayList<Cuenta>
-        + guardarAportes(aportes: ArrayList<Aporte>): void
-        + cargarAportes(): ArrayList<Aporte>
-        + guardarPrestamos(prestamos: ArrayList<Prestamo>): void
-        + cargarPrestamos(): ArrayList<Prestamo>
-        + guardarCuotas(cuotas: ArrayList<Cuota>): void
-        + cargarCuotas(): ArrayList<Cuota>
+        + guardarCuentas(cuentas: List<Cuenta>): void
+        + cargarCuentas(asociados: List<Asociado>): ArrayList<Cuenta>
+        + guardarAportes(aportes: List<Aporte>): void
+        + cargarAportes(asociados: List<Asociado>): ArrayList<Aporte>
+        + guardarPrestamos(prestamos: List<Prestamo>): void
+        + cargarPrestamos(asociados: List<Asociado>): ArrayList<Prestamo>
     }
 }
 

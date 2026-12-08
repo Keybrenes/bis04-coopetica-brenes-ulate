@@ -4,26 +4,47 @@
  */
 package cr.ac.ulatina.coopetica.modelo;
 
+import java.time.LocalDate;
+
 /**
  *
- * @author Eduard Ulate
- * Cuenta corriente que permite sobregiro hasta un límite.
+ * @author Eduard Ulate Cuenta corriente que permite sobregiro hasta un límite.
  */
 public class CuentaCorriente extends Cuenta implements OperacionFinanciera {
 
     private final double limiteSobregiro;
 
     /**
-     * Crea una cuenta corriente.
+     * Crea una cuenta corriente nueva.
      *
      * @param numeroCuenta número único de la cuenta
      * @param titular asociado dueño de la cuenta
      * @param limiteSobregiro monto máximo que se puede sobregirar, no negativo
      */
     public CuentaCorriente(String numeroCuenta, Asociado titular, double limiteSobregiro) {
-        super(numeroCuenta, titular);
+        this(numeroCuenta, titular, 0, LocalDate.now(), true, limiteSobregiro);
+    }
+
+    /**
+     * Restaura una cuenta corriente que ya existía, por ejemplo desde un
+     * archivo.
+     *
+     * @param numeroCuenta número único de la cuenta
+     * @param titular asociado dueño de la cuenta
+     * @param saldo saldo guardado, que puede estar sobregirado hasta el límite
+     * @param fechaApertura fecha en que se abrió la cuenta
+     * @param activa si la cuenta estaba activa
+     * @param limiteSobregiro monto máximo que se puede sobregirar, no negativo
+     * @throws IllegalArgumentException si algún dato es inválido
+     */
+    public CuentaCorriente(String numeroCuenta, Asociado titular, double saldo,
+            LocalDate fechaApertura, boolean activa, double limiteSobregiro) {
+        super(numeroCuenta, titular, saldo, fechaApertura, activa);
         if (Double.isNaN(limiteSobregiro) || limiteSobregiro < 0) {
             throw new IllegalArgumentException("El límite de sobregiro no puede ser negativo.");
+        }
+        if (saldo < -limiteSobregiro) {
+            throw new IllegalArgumentException("El saldo supera el límite de sobregiro.");
         }
         this.limiteSobregiro = limiteSobregiro;
     }
