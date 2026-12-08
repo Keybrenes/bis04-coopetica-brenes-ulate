@@ -82,6 +82,7 @@ public class ServicioPrestamo {
         Prestamo prestamo = new Prestamo(String.format("PRE-%04d", contador + 1), monto, plazo, asociado);
         generarCuotas(prestamo);
         prestamos.add(prestamo);
+        asociado.agregarPrestamo(prestamo);
         contador++;
         return prestamo;
     }
@@ -188,16 +189,29 @@ public class ServicioPrestamo {
      * @throws IllegalArgumentException si la lista es nula
      */
     public void cargarPrestamos(List<Prestamo> prestamosCargados) {
-        if (prestamosCargados == null) {
-            throw new IllegalArgumentException("La lista de préstamos no puede ser nula.");
-        }
-        prestamos.clear();
-        prestamos.addAll(prestamosCargados);
-        contador = 0;
-        for (Prestamo prestamo : prestamos) {
-            contador = Math.max(contador, Numeracion.extraerNumero(prestamo.getNumeroPrestamo()));
-        }
+    if (prestamosCargados == null) {
+        throw new IllegalArgumentException(
+                "La lista de préstamos no puede ser nula.");
     }
+
+    prestamos.clear();
+    contador = 0;
+
+    for (Prestamo prestamo : prestamosCargados) {
+        if (prestamo == null) {
+            throw new IllegalArgumentException(
+                    "La lista contiene un préstamo nulo.");
+        }
+
+        prestamos.add(prestamo);
+        prestamo.getAsociado().agregarPrestamo(prestamo);
+
+        contador = Math.max(
+                contador,
+                Numeracion.extraerNumero(prestamo.getNumeroPrestamo())
+        );
+    }
+}
 
     private boolean tieneAlgunPrestamoActivo(Asociado asociado) {
         return buscarPrestamoActivo(asociado) != null;

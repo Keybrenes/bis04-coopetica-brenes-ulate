@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package cr.ac.ulatina.coopetica.vista;
+ package cr.ac.ulatina.coopetica.vista;
 
 import cr.ac.ulatina.coopetica.estrategia.InteresPreferencial;
 import cr.ac.ulatina.coopetica.estrategia.InteresSimple;
