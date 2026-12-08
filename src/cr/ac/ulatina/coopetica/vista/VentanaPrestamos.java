@@ -111,14 +111,16 @@ public class VentanaPrestamos extends JFrame {
 
         modeloPrestamos = new DefaultTableModel(
                 new String[]{"Número", "Fecha", "Monto", "Plazo (meses)", "Estado"}, 0) {
-            @Override
+            /** Impide editar las celdas de la tabla. */
+                    @Override
             public boolean isCellEditable(int fila, int columna) {
                 return false;
             }
         };
         modeloCuotas = new DefaultTableModel(
                 new String[]{"Cuota", "Vencimiento", "Monto", "Estado"}, 0) {
-            @Override
+            /** Impide editar las celdas de la tabla. */
+                    @Override
             public boolean isCellEditable(int fila, int columna) {
                 return false;
             }
