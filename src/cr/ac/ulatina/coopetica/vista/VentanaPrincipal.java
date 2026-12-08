@@ -9,6 +9,7 @@ import cr.ac.ulatina.coopetica.servicio.ServicioAporte;
 import cr.ac.ulatina.coopetica.servicio.ServicioCuenta;
 import cr.ac.ulatina.coopetica.servicio.ServicioPrestamo;
 import cr.ac.ulatina.coopetica.servicio.ServicioCuota;
+import cr.ac.ulatina.coopetica.servicio.ServicioSucursales;
 /**
  *
  * @author keybr
@@ -20,6 +21,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private final ServicioCuenta servicioCuenta;
     private final ServicioPrestamo servicioPrestamo;
     private final ServicioCuota servicioCuota;
+    private final ServicioSucursales servicioSucursales;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
 
@@ -34,10 +36,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         servicioCuenta = new ServicioCuenta();
         servicioPrestamo = new ServicioPrestamo();
         servicioCuota = new ServicioCuota();
+        servicioSucursales = new ServicioSucursales();
+        
 
         btnAportes.addActionListener(e -> abrirAportes());
         btnCuentas.addActionListener(e -> abrirCuentas());
         btnPrestamos.addActionListener(e -> abrirPrestamos());
+        btnSucursales.addActionListener(e -> abrirSucursales());
+        btnAsociados.addActionListener(e -> abrirAsociados());
     }
 
     /**
@@ -204,4 +210,26 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         ventana.setLocationRelativeTo(this);
         ventana.setVisible(true);
     }
+    
+    private void abrirSucursales() {
+        VentanaSucursales ventana = new VentanaSucursales(
+            servicioSucursales,
+            servicioAsociados
+        );
+
+        ventana.setLocationRelativeTo(this);
+        ventana.setVisible(true);
+       
     }
+    
+    private void abrirAsociados() {
+
+        VentanaAsociados ventana = new VentanaAsociados(
+            servicioAsociados,
+            servicioSucursales
+    );
+
+        ventana.setLocationRelativeTo(this);
+        ventana.setVisible(true);
+    }
+}

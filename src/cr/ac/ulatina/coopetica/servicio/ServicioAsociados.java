@@ -3,32 +3,69 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package cr.ac.ulatina.coopetica.servicio;
+
 import cr.ac.ulatina.coopetica.modelo.Asociado;
+import cr.ac.ulatina.coopetica.modelo.Sucursal;
 import java.util.ArrayList;
 import java.util.List;
+
 /**
- * Administra el registro y las consultas de asociados
- * de la cooperativa CoopeTica R.L.
+ * Administra el registro, búsqueda, listado y eliminación de asociados.
  */
 public class ServicioAsociados {
 
-    // Lista donde se almacenan los asociados registrados
     private final List<Asociado> asociados;
+    private int contador;
 
     /**
-     * Constructor del servicio.
-     * Inicializa la lista de asociados.
+     * Crea el servicio con la lista de asociados vacía.
      */
     public ServicioAsociados() {
         this.asociados = new ArrayList<>();
+        this.contador = 0;
     }
 
     /**
-     * Registra un nuevo asociado.
+     * Registra un asociado generando automáticamente su número.
+     *
+     * @param cedula cédula del asociado
+     * @param nombre nombre del asociado
+     * @param apellidos apellidos del asociado
+     * @param telefono teléfono del asociado
+     * @param correo correo del asociado
+     * @param sucursal sucursal a la que pertenece
+     * @return asociado registrado
+     */
+    public Asociado registrarAsociado(
+            String cedula,
+            String nombre,
+            String apellidos,
+            String telefono,
+            String correo,
+            Sucursal sucursal) {
+
+        String numero = String.format("ASO-%04d", contador + 1);
+
+        Asociado asociado = new Asociado(
+                numero,
+                cedula,
+                nombre,
+                apellidos,
+                telefono,
+                correo,
+                sucursal
+        );
+
+        registrarAsociado(asociado);
+
+        return asociado;
+    }
+
+    /**
+     * Registra un asociado existente.
      *
      * @param asociado asociado que se desea registrar
-     * @throws IllegalArgumentException si el asociado es nulo
-     * o su cédula ya está registrada
+     * @throws IllegalArgumentException si es nulo o ya está registrado
      */
     public void registrarAsociado(Asociado asociado) {
 
@@ -39,16 +76,30 @@ public class ServicioAsociados {
 
         if (buscarPorCedula(asociado.getCedula()) != null) {
             throw new IllegalArgumentException(
-                    "Ya existe un asociado con esta cédula.");
+                    "Ya existe un asociado con esa cédula.");
+        }
+
+        for (Asociado existente : asociados) {
+            if (existente.getNumeroAsociado().equalsIgnoreCase(
+                    asociado.getNumeroAsociado())) {
+
+                throw new IllegalArgumentException(
+                        "Ya existe un asociado con ese número.");
+            }
         }
 
         asociados.add(asociado);
+
+        contador = Math.max(
+                contador,
+                Numeracion.extraerNumero(asociado.getNumeroAsociado())
+        );
     }
 
     /**
-     * Busca un asociado mediante su cédula.
+     * Busca un asociado por su cédula.
      *
-     * @param cedula cédula que se desea buscar
+     * @param cedula cédula del asociado
      * @return asociado encontrado o null si no existe
      */
     public Asociado buscarPorCedula(String cedula) {
@@ -58,7 +109,6 @@ public class ServicioAsociados {
         }
 
         for (Asociado asociado : asociados) {
-
             if (asociado.getCedula().equals(cedula.trim())) {
                 return asociado;
             }
@@ -68,20 +118,20 @@ public class ServicioAsociados {
     }
 
     /**
-     * Obtiene todos los asociados registrados.
+     * Obtiene una copia de todos los asociados registrados.
      *
-     * @return copia de la lista de asociados
+     * @return lista de asociados
      */
     public List<Asociado> listarAsociados() {
         return new ArrayList<>(asociados);
     }
 
     /**
-     * Elimina un asociado mediante su cédula.
+     * Elimina un asociado únicamente si no tiene operaciones relacionadas.
      *
-     * @param cedula cédula del asociado que se desea eliminar
-     * @return true si se eliminó correctamente,
-     * false si no se encontró
+     * @param cedula cédula del asociado
+     * @return true si se eliminó, false si no existe
+     * @throws IllegalStateException si tiene cuentas, aportes o préstamos
      */
     public boolean eliminarAsociado(String cedula) {
 
@@ -91,7 +141,17 @@ public class ServicioAsociados {
             return false;
         }
 
-        return asociados.remove(asociado);
+        if (!asociado.getCuentas().isEmpty()
+                || !asociado.getAportes().isEmpty()
+                || !asociado.getPrestamos().isEmpty()) {
+
+            throw new IllegalStateException(
+                    "No se puede eliminar el asociado porque tiene "
+                    + "cuentas, aportes o préstamos registrados.");
+        }
+
+        asociados.remove(asociado);
+        return true;
     }
 
     /**
@@ -101,5 +161,14 @@ public class ServicioAsociados {
      */
     public int cantidadAsociados() {
         return asociados.size();
+    }
+
+    /**
+     * Recupera el contador de asociados a partir de los números registrados.
+     *
+     * @return siguiente número consecutivo disponible
+     */
+    public int siguienteConsecutivo() {
+        return contador + 1;
     }
 }
