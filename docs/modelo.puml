@@ -200,18 +200,30 @@ package "cr.ac.ulatina.coopetica.estrategia" {
 
 package "cr.ac.ulatina.coopetica.servicio" {
 
-    class ServicioSucursal {
-        + registrarSucursal(sucursal: Sucursal): void
-        + listarSucursales(): ArrayList<Sucursal>
+    class ServicioSucursales {
+        - sucursales: List<Sucursal>
+        - contador: int
+        + ServicioSucursales()
+        + registrarSucursal(nombre: String): Sucursal
+        + buscarPorCodigo(codigo: String): Sucursal
+        + listarSucursales(): List<Sucursal>
+        + eliminarSucursal(codigo: String, servicioAsociados: ServicioAsociados): boolean
+        + cargarSucursales(sucursalesCargadas: List<Sucursal>): void
+        - siguienteCodigo(): String
     }
 
     class ServicioAsociados {
         - asociados: List<Asociado>
+        - contador: int
+        + ServicioAsociados()
+        + registrarAsociado(cedula: String, nombre: String, apellidos: String, telefono: String, correo: String, sucursal: Sucursal): Asociado
         + registrarAsociado(asociado: Asociado): void
         + buscarPorCedula(cedula: String): Asociado
         + listarAsociados(): List<Asociado>
         + eliminarAsociado(cedula: String): boolean
         + cantidadAsociados(): int
+        + siguienteConsecutivo(): int
+        + cargarAsociados(asociadosCargados: List<Asociado>): void
     }
 
     class ServicioCuenta {
@@ -263,6 +275,18 @@ package "cr.ac.ulatina.coopetica.servicio" {
         + marcarCuotaPagada(cuota: Cuota): void
         + pagarCuota(prestamo: Prestamo, numeroCuota: int): void
     }
+
+    class ServicioReportes {
+        - servicioSucursales: ServicioSucursales
+        - servicioAsociados: ServicioAsociados
+        - servicioAporte: ServicioAporte
+        - servicioPrestamo: ServicioPrestamo
+        - reportePrestamosActivos: ReportePrestamosActivos
+        + ServicioReportes(servicioSucursales: ServicioSucursales, servicioAsociados: ServicioAsociados, servicioAporte: ServicioAporte, servicioPrestamo: ServicioPrestamo)
+        + generarReporteAsociadosPorSucursal(): String
+        + generarReportePrestamosActivos(): String
+        + guardarReporte(contenido: String, ruta: String): void
+    }
 }
 
 ' ==========================================
@@ -278,10 +302,10 @@ package "cr.ac.ulatina.coopetica.persistencia" {
         + getInstancia(): GestorPersistencia {static}
         + getCarpetaDatos(): String
         + setCarpetaDatos(carpeta: String): void
-        + guardarSucursales(sucursales: ArrayList<Sucursal>): void
+        + guardarSucursales(sucursales: List<Sucursal>): void
         + cargarSucursales(): ArrayList<Sucursal>
-        + guardarAsociados(asociados: ArrayList<Asociado>): void
-        + cargarAsociados(): ArrayList<Asociado>
+        + guardarAsociados(asociados: List<Asociado>): void
+        + cargarAsociados(sucursales: List<Sucursal>): ArrayList<Asociado>
         + guardarCuentas(cuentas: List<Cuenta>): void
         + cargarCuentas(asociados: List<Asociado>): ArrayList<Cuenta>
         + guardarAportes(aportes: List<Aporte>): void
@@ -301,11 +325,6 @@ package "cr.ac.ulatina.coopetica.reportes" {
         + generar(prestamos: List<Prestamo>): String
         + guardar(contenido: String, ruta: String): void
     }
-
-    class GeneradorReportes {
-        + generarReporteAsociadosPorSucursal(): void
-        + guardarReporte(ruta: String): void
-    }
 }
 
 ' ==========================================
@@ -315,13 +334,46 @@ package "cr.ac.ulatina.coopetica.reportes" {
 package "cr.ac.ulatina.coopetica.vista" {
 
     class VentanaPrincipal <<JFrame>> {
+        - servicioSucursales: ServicioSucursales
+        - servicioAsociados: ServicioAsociados
+        - servicioAporte: ServicioAporte
+        - servicioCuenta: ServicioCuenta
+        - servicioPrestamo: ServicioPrestamo
+        - servicioCuota: ServicioCuota
+        - servicioReportes: ServicioReportes
+        - gestorPersistencia: GestorPersistencia
+        - inicializacionExitosa: boolean
         + VentanaPrincipal()
-        + mostrarVentana(): void
+        - cargarDatos(): boolean
+        - guardarDatos(): void
+        - cerrarAplicacion(): void
+        - abrirSucursales(): void
+        - abrirAsociados(): void
+        - abrirAportes(): void
+        - abrirCuentas(): void
+        - abrirPrestamos(): void
+        - abrirReportes(): void
+        + main(args: String[]): void {static}
+    }
+
+    class VentanaSucursales <<JFrame>> {
+        - servicioSucursales: ServicioSucursales
+        - servicioAsociados: ServicioAsociados
+        + VentanaSucursales(servicioSucursales: ServicioSucursales, servicioAsociados: ServicioAsociados)
+        - registrarSucursal(): void
+        - eliminarSucursal(): void
+        + actualizarTabla(): void
     }
 
     class VentanaAsociados <<JFrame>> {
-        + registrarAsociado(): void
-        + consultarAsociado(): void
+        - servicioAsociados: ServicioAsociados
+        - servicioSucursales: ServicioSucursales
+        + VentanaAsociados(servicioAsociados: ServicioAsociados, servicioSucursales: ServicioSucursales)
+        - actualizarSucursales(): void
+        - registrarAsociado(): void
+        - eliminarAsociado(): void
+        - actualizarTabla(): void
+        - limpiarFormulario(): void
     }
 
     class VentanaCuentas <<JFrame>> {
@@ -360,8 +412,10 @@ package "cr.ac.ulatina.coopetica.vista" {
     }
 
     class VentanaReportes <<JFrame>> {
-        + generarReporte(): void
-        + seleccionarUbicacionArchivo(): void
+        - servicioReportes: ServicioReportes
+        + VentanaReportes(servicioReportes: ServicioReportes)
+        - generarReporte(): void
+        - guardarReporte(): void
     }
 }
 
@@ -406,7 +460,8 @@ ServicioPrestamo ..> EstrategiaInteres : utiliza
 ' RELACIONES DE SERVICIOS
 ' ==========================================
 
-ServicioSucursal ..> Sucursal
+ServicioSucursales ..> Sucursal
+ServicioSucursales ..> ServicioAsociados
 ServicioAsociados ..> Asociado
 ServicioCuenta ..> Cuenta
 ServicioCuenta ..> Asociado
@@ -432,8 +487,11 @@ GestorPersistencia ..> Aporte
 GestorPersistencia ..> Prestamo
 GestorPersistencia ..> Cuota
 
-GeneradorReportes ..> Asociado
-GeneradorReportes ..> Sucursal
+ServicioReportes --> ServicioSucursales
+ServicioReportes --> ServicioAsociados
+ServicioReportes --> ServicioAporte
+ServicioReportes --> ServicioPrestamo
+ServicioReportes --> ReportePrestamosActivos
 
 ReportePrestamosActivos ..> Prestamo
 
@@ -441,13 +499,18 @@ ReportePrestamosActivos ..> Prestamo
 ' RELACIONES DE VENTANAS
 ' ==========================================
 
+VentanaPrincipal --> VentanaSucursales
 VentanaPrincipal --> VentanaAsociados
+VentanaPrincipal ..> GestorPersistencia
 VentanaPrincipal --> VentanaCuentas
 VentanaPrincipal --> VentanaPrestamos
 VentanaPrincipal --> VentanaAportes
 VentanaPrincipal --> VentanaReportes
 
+VentanaSucursales ..> ServicioSucursales
+VentanaSucursales ..> ServicioAsociados
 VentanaAsociados ..> ServicioAsociados
+VentanaAsociados ..> ServicioSucursales
 VentanaCuentas ..> ServicioCuenta
 VentanaCuentas ..> ServicioAsociados
 VentanaPrestamos ..> ServicioPrestamo
@@ -455,7 +518,6 @@ VentanaPrestamos ..> ServicioCuota
 VentanaPrestamos ..> ServicioAsociados
 VentanaAportes ..> ServicioAporte
 VentanaAportes ..> ServicioAsociados
-VentanaReportes ..> GeneradorReportes
-VentanaReportes ..> ReportePrestamosActivos
+VentanaReportes ..> ServicioReportes
 
 @enduml
