@@ -1,14 +1,11 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cr.ac.ulatina.coopetica.modelo;
 
 import java.time.LocalDate;
 
 /**
+ * Cuenta de ahorro que genera interes sobre su saldo.
  *
- * @author Eduard Ulate Cuenta de ahorro que genera interes sobre su saldo.
+ * @author Eduard Ulate
  */
 public class CuentaAhorro extends Cuenta implements OperacionFinanciera {
 

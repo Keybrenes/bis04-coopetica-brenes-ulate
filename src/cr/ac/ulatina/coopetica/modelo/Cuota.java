@@ -1,15 +1,12 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cr.ac.ulatina.coopetica.modelo;
 
 import java.time.LocalDate;
 
 /**
- *
- * @author Eduard Ulate Cuota mensual de un préstamo. No existe fuera de su
+ * Cuota mensual de un préstamo. No existe fuera de su
  * préstamo.
+ *
+ * @author Eduard Ulate
  */
 public class Cuota {
 

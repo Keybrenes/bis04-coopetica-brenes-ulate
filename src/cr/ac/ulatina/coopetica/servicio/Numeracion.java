@@ -1,13 +1,10 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cr.ac.ulatina.coopetica.servicio;
 
 /**
- *
- * @author Eduard Ulate Utilidad para recuperar el consecutivo de códigos como
+ * Utilidad para recuperar el consecutivo de códigos como
  * CTA-0007, APO-0003 o PRE-0004.
+ *
+ * @author Eduard Ulate
  */
 final class Numeracion {
 

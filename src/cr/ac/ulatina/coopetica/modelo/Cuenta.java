@@ -1,15 +1,12 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cr.ac.ulatina.coopetica.modelo;
 
 import java.time.LocalDate;
 
 /**
- *
- * @author Eduard Ulate Cuenta de un asociado. Clase base abstracta de las
+ * Cuenta de un asociado. Clase base abstracta de las
  * cuentas de ahorro y corriente.
+ *
+ * @author Eduard Ulate
  */
 public abstract class Cuenta {
 

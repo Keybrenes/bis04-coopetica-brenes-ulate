@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cr.ac.ulatina.coopetica.servicio;
 
 import cr.ac.ulatina.coopetica.estrategia.EstrategiaInteres;
@@ -14,9 +10,10 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- *
- * @author Eduard Ulate Administra la solicitud y cancelación de préstamos.
+ * Administra la solicitud y cancelación de préstamos.
  * Calcula el interés con la política de interés que tenga configurada.
+ *
+ * @author Eduard Ulate
  */
 public class ServicioPrestamo {
 

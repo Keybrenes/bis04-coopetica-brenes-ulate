@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cr.ac.ulatina.coopetica.persistencia;
 
 import cr.ac.ulatina.coopetica.estrategia.InteresSimple;
@@ -30,9 +26,10 @@ import org.junit.rules.TemporaryFolder;
 import static org.junit.Assert.*;
 
 /**
- *
- * @author Eduard Ulate Pruebas del gestor de persistencia. Escriben en una
+ * Pruebas del gestor de persistencia. Escriben en una
  * carpeta temporal.
+ *
+ * @author Eduard Ulate
  */
 public class GestorPersistenciaTest {
 

@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cr.ac.ulatina.coopetica.vista;
 
 import cr.ac.ulatina.coopetica.modelo.Sucursal;
@@ -68,6 +64,9 @@ public class VentanaSucursales extends JFrame {
         modeloTabla = new DefaultTableModel(
                 new String[]{"Código", "Nombre"}, 0) {
 
+            /**
+             * Impide editar las celdas de la tabla.
+             */
             @Override
             public boolean isCellEditable(int fila, int columna) {
                 return false;

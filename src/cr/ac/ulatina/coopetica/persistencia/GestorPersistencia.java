@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cr.ac.ulatina.coopetica.persistencia;
 
 import cr.ac.ulatina.coopetica.modelo.Aporte;
@@ -26,10 +22,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- *
- * @author Eduard Ulate Guarda y recupera la información del sistema en archivos
+ * Guarda y recupera la información del sistema en archivos
  * de texto. Es un Singleton: existe un único gestor para todo el programa. Cada
  * registro es una línea con los campos separados por punto y coma.
+ *
+ * @author Eduard Ulate
  */
 public class GestorPersistencia {
 

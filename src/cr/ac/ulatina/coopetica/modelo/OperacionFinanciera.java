@@ -1,13 +1,9 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
- */
 package cr.ac.ulatina.coopetica.modelo;
 
 /**
+ * Operaciones financieras básicas que puede realizar un producto de la cooperativa.
  *
  * @author Eduard Ulate
- * Operaciones financieras básicas que puede realizar un producto de la cooperativa.
  */
 public interface OperacionFinanciera {
 
