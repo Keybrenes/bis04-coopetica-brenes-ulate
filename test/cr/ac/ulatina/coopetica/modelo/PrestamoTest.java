@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cr.ac.ulatina.coopetica.modelo;
 
 import java.util.ArrayList;
@@ -10,8 +6,9 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 /**
+ * Pruebas unitarias de préstamos y sus cuotas.
  *
- * @author Eduard Ulate Pruebas unitarias de préstamos y sus cuotas.
+ * @author Eduard Ulate
  */
 public class PrestamoTest {
 
@@ -111,5 +108,19 @@ public class PrestamoTest {
     @Test(expected = IllegalArgumentException.class)
     public void testNoPermitePlazoCero() {
         new Prestamo("PRE-0007", 1000, 0, asociado);
+    }
+
+    /**
+     * No se permite un plazo mayor que el máximo; el máximo sí se acepta.
+     */
+    @Test
+    public void testPlazoMaximo() {
+        new Prestamo("PRE-0008", 1000, Prestamo.PLAZO_MAXIMO, asociado);
+        try {
+            new Prestamo("PRE-0009", 1000, Prestamo.PLAZO_MAXIMO + 1, asociado);
+            fail("Debió rechazar un plazo mayor que el máximo.");
+        } catch (IllegalArgumentException e) {
+            assertTrue(e.getMessage().contains(String.valueOf(Prestamo.PLAZO_MAXIMO)));
+        }
     }
 }

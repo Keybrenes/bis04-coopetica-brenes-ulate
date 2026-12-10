@@ -1,18 +1,18 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cr.ac.ulatina.coopetica.modelo;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 
 /**
- *
- * @author Eduard Ulate Préstamo de un asociado. Es dueño de sus cuotas: si se
+ * Préstamo de un asociado. Es dueño de sus cuotas: si se
  * cancela, sus cuotas se anulan.
+ *
+ * @author Eduard Ulate
  */
 public class Prestamo {
+
+    /** Plazo máximo permitido para un préstamo, en meses (30 años). */
+    public static final int PLAZO_MAXIMO = 360;
 
     private final String numeroPrestamo;
     private final double monto;
@@ -27,7 +27,7 @@ public class Prestamo {
      *
      * @param numeroPrestamo identificador único del préstamo
      * @param monto monto solicitado, mayor que cero
-     * @param plazoMeses cantidad de meses, 1 o más
+     * @param plazoMeses cantidad de meses, de 1 a PLAZO_MAXIMO
      * @param asociado asociado que solicita el préstamo
      * @throws IllegalArgumentException si algún dato es inválido
      */
@@ -42,7 +42,7 @@ public class Prestamo {
      *
      * @param numeroPrestamo identificador único del préstamo
      * @param monto monto solicitado, mayor que cero
-     * @param plazoMeses cantidad de meses, 1 o más
+     * @param plazoMeses cantidad de meses, de 1 a PLAZO_MAXIMO
      * @param asociado asociado dueño del préstamo
      * @param fechaSolicitud fecha en que se solicitó
      * @param estado estado guardado del préstamo
@@ -60,6 +60,10 @@ public class Prestamo {
         }
         if (plazoMeses < 1) {
             throw new IllegalArgumentException("El plazo debe ser de al menos un mes.");
+        }
+        if (plazoMeses > PLAZO_MAXIMO) {
+            throw new IllegalArgumentException(
+                    "El plazo no puede ser mayor que " + PLAZO_MAXIMO + " meses.");
         }
         if (asociado == null) {
             throw new IllegalArgumentException("El préstamo debe pertenecer a un asociado.");
