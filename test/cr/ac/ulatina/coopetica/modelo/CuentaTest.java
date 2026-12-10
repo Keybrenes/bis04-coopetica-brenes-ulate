@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cr.ac.ulatina.coopetica.modelo;
 
 import org.junit.Before;
@@ -9,9 +5,9 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 /**
+ * Pruebas unitarias de la jerarquia de cuentas.
  *
  * @author Eduard Ulate
- * Pruebas unitarias de la jerarquia de cuentas.
  */
 public class CuentaTest {
 

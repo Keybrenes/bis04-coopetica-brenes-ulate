@@ -1,12 +1,9 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Enum.java to edit this template
- */
 package cr.ac.ulatina.coopetica.modelo;
 
 /**
+ * Estado en que se encuentra un préstamo.
  *
- * @author Eduard Ulate Estado en que se encuentra un préstamo.
+ * @author Eduard Ulate
  */
 public enum EstadoPrestamo {
 

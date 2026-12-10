@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
  package cr.ac.ulatina.coopetica.vista;
 
 import cr.ac.ulatina.coopetica.estrategia.InteresPreferencial;
@@ -36,9 +32,10 @@ import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
 
 /**
- *
- * @author Eduard Ulate Ventana para solicitar préstamos, consultarlos,
+ * Ventana para solicitar préstamos, consultarlos,
  * cancelarlos y pagar sus cuotas.
+ *
+ * @author Eduard Ulate
  */
 public class VentanaPrestamos extends JFrame {
 
@@ -89,6 +86,9 @@ public class VentanaPrestamos extends JFrame {
 
         cmbAsociado = new JComboBox<>();
         cmbAsociado.setRenderer(new DefaultListCellRenderer() {
+            /**
+             * Muestra cada asociado como "cédula - nombre apellidos".
+             */
             @Override
             public Component getListCellRendererComponent(JList<?> lista, Object valor,
                     int indice, boolean seleccionado, boolean enfocado) {

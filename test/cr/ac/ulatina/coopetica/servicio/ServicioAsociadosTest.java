@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/UnitTests/JUnit4TestClass.java to edit this template
- */
 package cr.ac.ulatina.coopetica.servicio;
 
 import cr.ac.ulatina.coopetica.modelo.Asociado;
@@ -14,7 +10,7 @@ import static org.junit.Assert.*;
 /**
  * Pruebas unitarias del servicio de asociados.
  *
- * @author
+ * @author Keilly Brenes
  */
 public class ServicioAsociadosTest {
 

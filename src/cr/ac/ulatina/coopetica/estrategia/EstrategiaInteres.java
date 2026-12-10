@@ -1,14 +1,10 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
- */
 package cr.ac.ulatina.coopetica.estrategia;
 
 /**
- *
- * @author Eduard Ulate
  * Política para calcular el interés total de un préstamo.
  * Cada implementación define su propia forma de calcularlo.
+ *
+ * @author Eduard Ulate
  */
 public interface EstrategiaInteres {
     

@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cr.ac.ulatina.coopetica.servicio;
 
 import cr.ac.ulatina.coopetica.estrategia.InteresSimple;
@@ -20,9 +16,10 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 /**
- *
- * @author Eduard Ulate Pruebas de que los servicios mantienen sincronizadas las
+ * Pruebas de que los servicios mantienen sincronizadas las
  * listas del asociado.
+ *
+ * @author Eduard Ulate
  */
 public class IntegracionAsociadoTest {
 

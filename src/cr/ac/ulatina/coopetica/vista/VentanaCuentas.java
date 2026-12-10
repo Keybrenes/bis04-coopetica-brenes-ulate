@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cr.ac.ulatina.coopetica.vista;
 
 import cr.ac.ulatina.coopetica.modelo.Asociado;
@@ -34,9 +30,10 @@ import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
 
 /**
- *
- * @author Eduard Ulate Ventana para abrir cuentas de ahorro y corriente, y para
+ * Ventana para abrir cuentas de ahorro y corriente, y para
  * depositar o retirar sobre la cuenta seleccionada.
+ *
+ * @author Eduard Ulate
  */
 public class VentanaCuentas extends JFrame {
 
@@ -75,6 +72,9 @@ public class VentanaCuentas extends JFrame {
 
         cmbAsociado = new JComboBox<>();
         cmbAsociado.setRenderer(new DefaultListCellRenderer() {
+            /**
+             * Muestra cada asociado como "cédula - nombre apellidos".
+             */
             @Override
             public Component getListCellRendererComponent(JList<?> lista, Object valor,
                     int indice, boolean seleccionado, boolean enfocado) {

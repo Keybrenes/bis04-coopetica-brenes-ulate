@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cr.ac.ulatina.coopetica.vista;
 
 import cr.ac.ulatina.coopetica.modelo.Asociado;
@@ -44,7 +40,10 @@ public class VentanaAsociados extends JFrame {
     private JButton btnLimpiar;
 
     /**
-     * Constructor de la ventana.
+     * Crea la ventana de administración de asociados.
+     *
+     * @param servicioAsociados servicio que registra y elimina asociados
+     * @param servicioSucursales servicio que provee las sucursales disponibles
      */
     public VentanaAsociados(
             ServicioAsociados servicioAsociados,
@@ -145,6 +144,9 @@ public class VentanaAsociados extends JFrame {
                     "Sucursal"
                 }, 0) {
 
+            /**
+             * Impide editar las celdas de la tabla.
+             */
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
@@ -181,6 +183,9 @@ public class VentanaAsociados extends JFrame {
         // Actualizar sucursales al volver a activar la ventana
         addWindowListener(new WindowAdapter() {
 
+            /**
+             * Recarga las sucursales cada vez que la ventana se activa.
+             */
             @Override
             public void windowActivated(WindowEvent e) {
                 actualizarSucursales();

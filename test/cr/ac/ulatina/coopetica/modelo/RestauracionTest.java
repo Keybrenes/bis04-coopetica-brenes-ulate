@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cr.ac.ulatina.coopetica.modelo;
 
 import java.time.LocalDate;
@@ -11,9 +7,10 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 /**
- *
- * @author Eduard Ulate Pruebas de los constructores que restauran objetos
+ * Pruebas de los constructores que restauran objetos
  * guardados en archivos.
+ *
+ * @author Eduard Ulate
  */
 public class RestauracionTest {
 

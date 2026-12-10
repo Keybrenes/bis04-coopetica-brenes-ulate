@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cr.ac.ulatina.coopetica.reportes;
 
 import cr.ac.ulatina.coopetica.estrategia.InteresSimple;
@@ -21,8 +17,9 @@ import org.junit.rules.TemporaryFolder;
 import static org.junit.Assert.*;
 
 /**
+ * Pruebas del reporte de préstamos activos.
  *
- * @author Eduard Ulate Pruebas del reporte de préstamos activos.
+ * @author Eduard Ulate
  */
 public class ReportePrestamosActivosTest {
 

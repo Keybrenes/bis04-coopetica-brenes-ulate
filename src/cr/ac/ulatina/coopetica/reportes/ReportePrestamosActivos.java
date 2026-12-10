@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cr.ac.ulatina.coopetica.reportes;
 
 import cr.ac.ulatina.coopetica.modelo.Cuota;
@@ -16,10 +12,11 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- *
- * @author Eduard Ulate Reporte del estado de los préstamos activos: cuántas
+ * Reporte del estado de los préstamos activos: cuántas
  * cuotas se han pagado, cuánto falta por pagar y cuál es la próxima cuota de
  * cada uno.
+ *
+ * @author Eduard Ulate
  */
 public class ReportePrestamosActivos {
 

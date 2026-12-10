@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cr.ac.ulatina.coopetica.vista;
 
 import cr.ac.ulatina.coopetica.modelo.Aporte;
@@ -29,9 +25,10 @@ import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
 
 /**
- *
- * @author Eduard Ulate Ventana para depositar y retirar aportes de un asociado
+ * Ventana para depositar y retirar aportes de un asociado
  * y ver su historial.
+ *
+ * @author Eduard Ulate
  */
 public class VentanaAportes extends JFrame {
 
@@ -66,6 +63,9 @@ public class VentanaAportes extends JFrame {
 
         cmbAsociado = new JComboBox<>();
         cmbAsociado.setRenderer(new DefaultListCellRenderer() {
+            /**
+             * Muestra cada asociado como "cédula - nombre apellidos".
+             */
             @Override
             public Component getListCellRendererComponent(JList<?> lista, Object valor,
                     int indice, boolean seleccionado, boolean enfocado) {

@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cr.ac.ulatina.coopetica.vista;
 
 import cr.ac.ulatina.coopetica.servicio.ServicioReportes;
@@ -26,7 +22,7 @@ import javax.swing.SwingConstants;
  * Ventana encargada de mostrar y guardar los reportes
  * del sistema CoopeTica R.L.
  *
- * @author keybr
+ * @author Keilly Brenes
  */
 public class VentanaReportes extends JFrame {
 

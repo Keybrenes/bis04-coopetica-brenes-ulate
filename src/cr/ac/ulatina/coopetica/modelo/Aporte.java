@@ -1,16 +1,13 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cr.ac.ulatina.coopetica.modelo;
 
 import java.time.LocalDate;
 
 /**
- *
- * @author Eduard Ulate Movimiento de aportes de un asociado: un depósito o un
+ * Movimiento de aportes de un asociado: un depósito o un
  * retiro. El monto siempre es positivo; el tipo indica si suma o resta al
  * saldo.
+ *
+ * @author Eduard Ulate
  */
 public class Aporte {
 

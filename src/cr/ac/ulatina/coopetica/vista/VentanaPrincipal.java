@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package cr.ac.ulatina.coopetica.vista;
 
 import cr.ac.ulatina.coopetica.servicio.ServicioAsociados;
@@ -16,9 +12,12 @@ import java.io.IOException;
 import javax.swing.JOptionPane;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+
 /**
+ * Ventana principal del sistema. Crea los servicios, carga los datos
+ * guardados al iniciar, los guarda al cerrar y abre las ventanas de cada módulo.
  *
- * @author keybr
+ * @author Keilly Brenes
  */
 public class VentanaPrincipal extends javax.swing.JFrame {
     
@@ -62,6 +61,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
 
         addWindowListener(new WindowAdapter() {
+            /**
+             * Pregunta si se guardan los datos antes de cerrar.
+             */
             @Override
             public void windowClosing(WindowEvent e) {
                 cerrarAplicacion();
@@ -175,7 +177,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_btnAsociadosActionPerformed
 
     /**
-     * @param args the command line arguments
+     * Punto de entrada del programa: abre la ventana principal si los datos
+     * guardados se cargaron correctamente.
+     *
+     * @param args argumentos de la línea de comandos (no se usan)
      */
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
@@ -200,6 +205,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         if (ventana.inicializacionExitosa) {
             ventana.setVisible(true);
+        } else {
+            // Si no se pudieron cargar los datos, se libera la ventana
+            // para que el programa termine en lugar de quedar abierto sin mostrarse.
+            ventana.dispose();
         }
         });
     }

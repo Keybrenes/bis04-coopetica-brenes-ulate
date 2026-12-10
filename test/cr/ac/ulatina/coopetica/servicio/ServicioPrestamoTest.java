@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cr.ac.ulatina.coopetica.servicio;
 
 import cr.ac.ulatina.coopetica.estrategia.InteresPreferencial;
@@ -16,8 +12,9 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 /**
+ * Pruebas unitarias del servicio de préstamos.
  *
- * @author Eduard Ulate Pruebas unitarias del servicio de préstamos.
+ * @author Eduard Ulate
  */
 public class ServicioPrestamoTest {
 

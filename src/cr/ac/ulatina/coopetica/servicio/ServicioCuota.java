@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cr.ac.ulatina.coopetica.servicio;
 
 import cr.ac.ulatina.coopetica.modelo.Cuota;
@@ -10,8 +6,9 @@ import java.util.ArrayList;
 import java.util.Iterator;
 
 /**
+ * Consulta las cuotas de un préstamo y registra su pago.
  *
- * @author Eduard Ulate Consulta las cuotas de un préstamo y registra su pago.
+ * @author Eduard Ulate
  */
 public class ServicioCuota {
 

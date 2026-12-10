@@ -1,16 +1,13 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package cr.ac.ulatina.coopetica.estrategia;
 
 import org.junit.Test;
 import static org.junit.Assert.*;
 
 /**
- *
- * @author Eduard Ulate Pruebas unitarias de las políticas de cálculo de
+ * Pruebas unitarias de las políticas de cálculo de
  * interés.
+ *
+ * @author Eduard Ulate
  */
 public class EstrategiaInteresTest {
 
