@@ -40,7 +40,7 @@ Los datos se guardan en archivos de texto en la carpeta `datos/` al cerrar el pr
    La clase principal es `cr.ac.ulatina.coopetica.vista.VentanaPrincipal`.
 4. Para cerrar y guardar los datos, cerrar la ventana principal con la X y responder **Sí**.
 
-Para correr las pruebas: **Test Project** (Alt+F6). Son 83 pruebas JUnit.
+Para correr las pruebas: **Test Project** (Alt+F6). Son 90 pruebas JUnit.
 
 ## Estructura del repositorio
 

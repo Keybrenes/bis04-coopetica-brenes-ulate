@@ -18,6 +18,7 @@ package "cr.ac.ulatina.coopetica.modelo" {
         + getCodigo(): String
         + getNombre(): String
         + setNombre(nombre: String): void
+        - validarTexto(valor: String, campo: String): String {static}
         + toString(): String
     }
 
@@ -52,6 +53,9 @@ package "cr.ac.ulatina.coopetica.modelo" {
         + agregarCuenta(cuenta: Cuenta): void
         + agregarPrestamo(prestamo: Prestamo): void
         + tienePrestamoActivo(): boolean
+        - validarObligatorio(valor: String, campo: String): String {static}
+        - validarOpcional(valor: String, campo: String): String {static}
+        - validarCedula(cedula: String): String {static}
         + equals(objeto: Object): boolean
         + hashCode(): int
         + toString(): String
@@ -124,6 +128,7 @@ package "cr.ac.ulatina.coopetica.modelo" {
     }
 
     class Prestamo {
+        + PLAZO_MAXIMO: int = 360 {static}
         - numeroPrestamo: String
         - monto: double
         - plazoMeses: int
